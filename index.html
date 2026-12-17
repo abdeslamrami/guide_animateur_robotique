@@ -327,7 +327,7 @@ html[data-theme="dark"] #smenu{background:#262624;color:#eceae3;border-color:#45
 <div id="home" style="display:none"></div>
 <div class="seg" id="prnav"></div>
 <div id="quiz" style="display:none"></div>
-<div id="anat" style="display:none">
+<div id="anat" class="anx" style="display:none">
 <p class="desc" id="adesc">Carte Arduino Uno vue de dessus : cliquez sur un composant (pastille numérotée) ou sur une broche pour afficher sa fiche. Les boutons de famille colorent les broches selon leur rôle.</p>
 <div class="pgrid"><div class="pl"><section class="card"><h3 class="ch">Schéma détaillé de l’Arduino Uno</h3>
 <div class="tg" id="afil"></div><div id="agame" style="display:none"></div>
@@ -336,18 +336,18 @@ html[data-theme="dark"] #smenu{background:#262624;color:#eceae3;border-color:#45
 <div class="pr"><section class="card" id="ainfo"></section><section class="card"><h3 class="ch">Les 12 composants</h3><div id="alist" class="alist"></div></section></div></div>
 </div>
 <style>
-#anat .afc{border-left:4px solid var(--ta);padding:4px 0 2px 12px}
-#anat .afh{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:17px}
-#anat .afn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--ta);color:var(--bg);font-size:13px;font-weight:700;flex:none}
-#anat .afc ul{margin:6px 0 8px;padding-left:20px;font-size:14px}
-#anat .arole{font-weight:600;margin:0 0 4px}
-#anat .aat{margin-top:8px;padding:8px 12px;background:var(--bn);border-radius:8px;font-size:14px}
-#anat .aat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--ta)}
-#anat .alist{display:grid;gap:6px}
-#anat .alist button{display:flex;align-items:center;gap:8px;text-align:left;border-radius:10px;font-size:13.5px}
-#anat .alist button.on{background:var(--ba);border-color:var(--boa);color:var(--ta)}
-#anat #agame{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--bw);color:var(--tw);font-size:14px}
-#anat #agame p{margin:4px 0 0;font-weight:600}
+.anx .afc{border-left:4px solid var(--ta);padding:4px 0 2px 12px}
+.anx .afh{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:17px}
+.anx .afn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--ta);color:var(--bg);font-size:13px;font-weight:700;flex:none}
+.anx .afc ul{margin:6px 0 8px;padding-left:20px;font-size:14px}
+.anx .arole{font-weight:600;margin:0 0 4px}
+.anx .aat{margin-top:8px;padding:8px 12px;background:var(--bn);border-radius:8px;font-size:14px}
+.anx .aat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--ta)}
+.anx .alist{display:grid;gap:6px}
+.anx .alist button{display:flex;align-items:center;gap:8px;text-align:left;border-radius:10px;font-size:13.5px}
+.anx .alist button.on{background:var(--ba);border-color:var(--boa);color:var(--ta)}
+.anx #agame{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--bw);color:var(--tw);font-size:14px}
+.anx #agame p{margin:4px 0 0;font-weight:600}
 #asvg{background:var(--bn);border-radius:12px}
 </style>
 <script>/* ===== Atelier 4, tâche 1 : anatomie de l'Arduino Uno ===== */
@@ -469,7 +469,7 @@ function render(){
  $('asvg').innerHTML=draw();
  $('ainfo').innerHTML=info();
  $('alist').innerHTML=CP.map(function(c){return '<button type="button" data-c="'+c.id+'"'+(st.sel===c.id&&!st.pin?' class="on"':'')+'><span class="afn">'+c.n+'</span> '+esc(c.nom)+'</button>'}).join('');
- $('afil').innerHTML=Object.keys(PG).map(function(k){return '<button type="button" data-f="'+k+'"'+(st.f===k?' class="on"':'')+'>'+PG[k]+'</button>'}).join('')+'<button type="button" data-game="1"'+(st.game?' class="on"':'')+'>🎯 Jeu : trouve le composant</button>';
+ $('afil').innerHTML='<button type="button" data-game="1"'+(st.game?' class="on"':'')+'>🎯 Jeu : trouve le composant</button>';
  var g=$('agame');if(st.game){g.style.display='';g.innerHTML='<b>🎯 Clique sur : '+esc(byId(st.target).nom)+'</b><span> · score '+st.score+' / '+st.tot+'</span>'+(st.fb?'<p>'+st.fb+'</p>':'')}else g.style.display='none'}
 function pick(){var o=CP.filter(function(c){return c.id!==st.target});st.target=o[Math.floor(Math.random()*o.length)].id}
 function click(e){var t=e.target.closest('[data-f],[data-game],[data-c],[data-p]');if(!t)return;
@@ -483,6 +483,145 @@ var built=false;
 window.anatBuild=function(){var a=$('anat');if(!built){built=true;a.addEventListener('click',click)}render()};
 })();
 
+</script>
+<div id="bread" class="anx" style="display:none">
+<p class="desc">Plaque d’essai (breadboard) vue de dessus : cliquez sur un composant (pastille numérotée) ou directement sur un trou pour voir quels trous sont reliés. Le mode « Test de continuité » vérifie la liaison entre deux trous.</p>
+<div class="pgrid"><div class="pl"><section class="card"><h3 class="ch">Schéma détaillé de la breadboard</h3>
+<div class="tg" id="bfil"></div><div id="bgame" style="display:none"></div>
+<svg id="bsvg" viewBox="0 0 680 470" role="img"><title>Schéma de la breadboard avec un circuit LED</title></svg>
+<div class="legend"><span><i style="background:#E24B4A"></i>rail + (rouge)</span><span><i style="background:#378ADD"></i>rail − (bleu)</span><span><i style="background:#e8871e"></i>trous reliés au trou choisi</span></div></section></div>
+<div class="pr"><section class="card" id="binfo"></section><section class="card"><h3 class="ch">Les 10 composants</h3><div id="blist" class="alist"></div></section></div></div>
+</div>
+<script>/* ===== Atelier 1, tâche 1 : anatomie de la breadboard ===== */
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var CP=[
+ {id:'rail',n:1,nom:'Rails d’alimentation (+ rouge, − bleu)',role:'Quatre lignes horizontales qui distribuent le + et le − à tout le circuit.',
+  say:['Tous les trous d’une même ligne sont reliés entre eux, sur toute la longueur de la plaque.','Ligne rouge : le + (5 V ou borne + des piles). Ligne bleue : le − (GND, la masse).','On branche l’alimentation une seule fois sur les rails, puis chaque composant va chercher son + ou son − tout près.','Sur certaines plaques, le rail est coupé au milieu : on vérifie avec le mode test.'],
+  at:'Atelier 2 : on relie 5V et GND de l’Arduino (ou les piles) aux rails, avant de câbler.'},
+ {id:'col',n:2,nom:'Colonnes de 5 trous',role:'Dans la zone centrale, 5 trous alignés verticalement sont reliés entre eux.',
+  say:['Chaque colonne est coupée en deux moitiés par la rainure : a-b-c-d-e sont reliés, f-g-h-i-j sont reliés.','Les deux moitiés d’un même numéro ne sont PAS reliées entre elles.','Pour relier deux composants, on met une patte de chacun dans la même colonne (même moitié).','Les lignes (a, b, c…) ne sont jamais reliées entre elles horizontalement.'],
+  at:'Atelier 2 : e12 et a12 sont reliés, mais e12 et f12 ne le sont pas.'},
+ {id:'canal',n:3,nom:'Rainure centrale',role:'Le sillon au milieu sépare les deux moitiés de la plaque.',
+  say:['Rien n’est relié à travers la rainure.','Sa largeur (7,62 mm) correspond aux puces à deux rangées de broches : une puce se place à cheval, chaque broche dans sa propre colonne.','Le bouton poussoir se place aussi à cheval : relâché, les deux côtés ne sont pas reliés.'],
+  at:'Atelier 3 : le bouton poussoir enjambe la rainure.'},
+ {id:'trou',n:4,nom:'Trous (contacts à ressort)',role:'Chaque trou serre la patte d’un composant ou un fil grâce à une lamelle métallique.',
+  say:['Les trous sont espacés de 2,54 mm (0,1 pouce), comme les broches de nombreux composants.','On enfonce les pattes bien à fond : un mauvais contact est la première cause de panne.','On évite les fils trop gros ou tordus, qui abîment les contacts.'],
+  at:'Cliquez sur un trou du schéma : les trous reliés au vôtre se colorent.'},
+ {id:'rep',n:5,nom:'Repères : numéros de colonnes et lettres de rangées',role:'Ils servent à donner l’adresse d’un trou, comme une case de bataille navale.',
+  say:['Colonnes numérotées de 1 à 22 sur ce schéma (jusqu’à 30 ou 63 selon la plaque).','Rangées a, b, c, d, e en haut et f, g, h, i, j en bas.','Exemple : « e9 » = colonne 9, rangée e. Les trous e9 et d9 sont reliés.'],
+  at:'On dit : « la résistance va de c4 à c9 », ce qui permet de refaire le montage sans photo.'},
+ {id:'fil',n:6,nom:'Fils de liaison (jumpers)',role:'Ils relient deux trous éloignés, ou la plaque à la carte Arduino.',
+  say:['Code de couleurs : rouge pour le +, noir (ou bleu) pour le −, autres couleurs pour les signaux.','Un fil relie deux colonnes ou une colonne à un rail.','Un fil n’a pas de sens : il conduit dans les deux directions.'],
+  at:'Ici : fil rouge du rail + vers la colonne 4, fil noir de la colonne 10 vers le rail −.'},
+ {id:'pile',n:7,nom:'Source d’énergie : support de 4 piles',role:'Fournit l’énergie au circuit : 4 piles de 1,5 V donnent 6 V.',
+  say:['Le fil rouge va à la borne +, le fil noir à la borne −.','On relie les deux fils aux rails de la plaque, jamais l’un à l’autre : ce serait un court-circuit.','Avec l’Arduino, on prend le 5V et le GND de la carte à la place.'],
+  at:'Atelier 1 : piles de 1,5 V, une LED et une résistance.'},
+ {id:'res',n:8,nom:'Résistance 220 Ω',role:'Limite le courant qui traverse la LED pour ne pas la détruire.',
+  say:['Pas de sens de branchement : elle fonctionne dans les deux sens.','Lecture des bagues : rouge (2), rouge (2), marron (× 10) : 22 × 10 = 220 Ω. La bague dorée indique la précision (± 5 %).','Elle relie ici la colonne 4 à la colonne 9 : le courant passe de l’une à l’autre à travers la résistance.'],
+  at:'Atelier 1 : sans résistance, la LED chauffe, brille trop fort, puis grille.'},
+ {id:'led',n:9,nom:'LED (diode électroluminescente)',role:'Elle s’allume quand le courant la traverse dans le bon sens.',
+  say:['Patte la plus longue : l’anode (+). Patte la plus courte, côté plat du boîtier : la cathode (−).','Branchée à l’envers, elle reste éteinte (elle ne risque rien à 5 V).','Elle a besoin d’une résistance en série pour limiter le courant (environ 10 à 20 mA).'],
+  at:'Ici : anode en colonne 9 (avec la résistance), cathode en colonne 10 (avec le fil noir).'},
+ {id:'btn',n:10,nom:'Bouton poussoir',role:'Un interrupteur qui ferme le circuit tant qu’on appuie.',
+  say:['4 pattes : les deux pattes d’un même côté sont toujours reliées.','L’appui relie les deux côtés. Il se place à cheval sur la rainure centrale.','Le tourner d’un quart de tour change tout : les deux pattes d’un même côté deviendraient des contacts.'],
+  at:'Atelier 3 : un bouton + une LED, puis deux boutons + deux LED.'}
+];
+var NC=22,X0=140,DX=22.5,RT=['a','b','c','d','e'],RB=['f','g','h','i','j'];
+function X(c){return X0+(c-1)*DX}
+function Yr(h,i){return h==='T'?150+i*22:286+i*22}
+var RL={r1:66,r2:88,r3:410,r4:432};
+var RC={r1:'#E24B4A',r2:'#378ADD',r3:'#378ADD',r4:'#E24B4A'};
+var st={sel:'rail',hole:null,f:'tout',test:false,ta:null,tres:'',game:false,target:null,score:0,tot:0,fb:''};
+var FL={tout:'Tout',col:'Colonnes reliées',rail:'Rails',canal:'Rainure',test:'🔌 Test de continuité',game:'🎯 Jeu : trouve le composant'};
+function byId(id){return CP.filter(function(c){return c.id===id})[0]}
+function addr(h){if(h[0]==='m')return h[3]+h[2];return 'rail '+(h[1]==='r1'||h[1]==='r4'?'+':'−')+' (colonne '+h[2]+')'}
+function parse(k){var p=k.split(':');return p[0]==='m'?['m',p[1],+p[2],p[3]]:['r',p[1],+p[2]]}
+function linked(a,b){if(a[0]!==b[0])return false;if(a[0]==='r')return a[1]===b[1];return a[1]===b[1]&&a[2]===b[2]}
+function hhit(k,cx,cy){return '<rect data-h="'+k+'" x="'+(cx-10)+'" y="'+(cy-10)+'" width="20" height="20" fill="transparent" style="cursor:pointer"/>'}
+function hole(cx,cy,on,col){return '<rect x="'+(cx-4)+'" y="'+(cy-4)+'" width="8" height="8" rx="1.5" fill="'+(on?col||'#e8871e':'#3a3a38')+'"/>'}
+function draw(){var s='',c,r,i,h,cx,cy,hk=st.hole?parse(st.hole):null,tk=st.ta?parse(st.ta):null;
+ function isHot(k){var p=parse(k);if(hk&&linked(hk,p))return true;if(tk&&linked(tk,p))return true;return false}
+ s+='<defs><linearGradient id="bbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f6f1"/><stop offset="1" stop-color="#dcd9cf"/></linearGradient></defs>';
+ s+='<rect x="96" y="40" width="560" height="412" rx="10" fill="url(#bbg)" stroke="#8f8c82" stroke-width="2.5"/>';
+ /* surbrillances de zones */
+ var hs=(st.sel==='rail'&&!st.hole&&!st.game)||st.f==='rail',hc=(st.sel==='col'&&!st.hole&&!st.game)||st.f==='col',hn=(st.sel==='canal'&&!st.hole&&!st.game)||st.f==='canal';
+ ['r1','r2','r3','r4'].forEach(function(k){var y=RL[k];s+='<rect x="'+(X(1)-12)+'" y="'+(y-11)+'" width="'+(X(NC)-X(1)+24)+'" height="22" rx="5" fill="'+(hs?'rgba(232,135,30,.22)':RC[k]==='#E24B4A'?'rgba(226,75,74,.10)':'rgba(55,138,221,.10)')+'" stroke="'+(hs?'#e8871e':'none')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+  s+='<line x1="'+(X(1)-14)+'" y1="'+(y-14)+'" x2="'+(X(NC)+14)+'" y2="'+(y-14)+'" stroke="'+RC[k]+'" stroke-width="2.5" opacity=".75"/>'});
+ s+='<text x="646" y="70" font-size="16" font-weight="800" fill="#E24B4A" text-anchor="end">+</text><text x="646" y="93" font-size="18" font-weight="800" fill="#378ADD" text-anchor="end">−</text><text x="646" y="414" font-size="18" font-weight="800" fill="#378ADD" text-anchor="end">−</text><text x="646" y="437" font-size="16" font-weight="800" fill="#E24B4A" text-anchor="end">+</text>';
+ /* colonnes */
+ for(c=1;c<=NC;c++)['T','B'].forEach(function(hf){var y1=Yr(hf,0)-11,y2=Yr(hf,4)+11,tint=hc?(c%2?'rgba(55,138,221,.22)':'rgba(63,155,79,.22)'):'rgba(0,0,0,0)';
+  s+='<rect x="'+(X(c)-11)+'" y="'+y1+'" width="22" height="'+(y2-y1)+'" rx="6" fill="'+tint+'" stroke="'+(hc?'rgba(24,95,165,.35)':'none')+'"/>'});
+ /* rainure */
+ s+='<rect x="106" y="250" width="540" height="24" rx="4" fill="'+(hn?'rgba(232,135,30,.35)':'#c9c6bb')+'" stroke="'+(hn?'#e8871e':'#a9a69b')+'" stroke-width="'+(hn?3:1.5)+'" '+(hn?'stroke-dasharray="7 4"':'')+'/><text x="376" y="266" font-size="11" fill="#6b6960" text-anchor="middle" font-weight="600">RAINURE CENTRALE : rien n’est relié à travers</text>';
+ /* repères */
+ for(c=1;c<=NC;c++){s+='<text x="'+X(c)+'" y="141" font-size="10" fill="#6b6960" text-anchor="middle" font-weight="600">'+c+'</text><text x="'+X(c)+'" y="394" font-size="11" fill="#6b6960" text-anchor="middle" font-weight="600">'+c+'</text>'}
+ for(i=0;i<5;i++){s+='<text x="116" y="'+(Yr('T',i)+4)+'" font-size="12" fill="#6b6960" text-anchor="middle" font-weight="700">'+RT[i]+'</text><text x="116" y="'+(Yr('B',i)+4)+'" font-size="12" fill="#6b6960" text-anchor="middle" font-weight="700">'+RB[i]+'</text>'}
+ /* trous */
+ ['r1','r2','r3','r4'].forEach(function(k){for(c=1;c<=NC;c++){var kk='r:'+k+':'+c;s+=hole(X(c),RL[k],isHot(kk),'#e8871e')}});
+ ['T','B'].forEach(function(hf){for(c=1;c<=NC;c++)for(i=0;i<5;i++){var kk='m:'+hf+':'+c+':'+(hf==='T'?RT[i]:RB[i]);s+=hole(X(c),Yr(hf,i),isHot(kk),'#e8871e')}});
+ /* zones de clic des trous (en dernier pour rester au-dessus) */
+ ['r1','r2','r3','r4'].forEach(function(k){for(c=1;c<=NC;c++)s+=hhit('r:'+k+':'+c,X(c),RL[k])});
+ ['T','B'].forEach(function(hf){for(c=1;c<=NC;c++)for(i=0;i<5;i++)s+=hhit('m:'+hf+':'+c+':'+(hf==='T'?RT[i]:RB[i]),X(c),Yr(hf,i))});
+ /* anneaux de la zone « trou » */
+ if(st.sel==='trou'&&!st.hole&&!st.game)s+='<circle cx="'+X(12)+'" cy="'+Yr('T',2)+'" r="14" fill="none" stroke="#e8871e" stroke-width="3" stroke-dasharray="5 3"/>';
+ /* pack de piles */
+ var sp=(st.sel==='pile'&&!st.hole&&!st.game);
+ s+='<g data-c="pile" style="cursor:pointer"><path d="M84 82H104V66H'+(X(1))+'" fill="none" stroke="#E24B4A" stroke-width="3.5" stroke-linejoin="round"/><path d="M84 104H110V88H'+(X(1))+'" fill="none" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round"/><rect x="8" y="64" width="78" height="56" rx="6" fill="#2c3a4a" stroke="'+(sp?'#e8871e':'#111')+'" stroke-width="'+(sp?3.5:2)+'"/>'+[0,1,2,3].map(function(k){return '<rect x="'+(14+k*17)+'" y="72" width="13" height="40" rx="3" fill="#cfd3d8" stroke="#6b6e73"/><rect x="'+(18+k*17)+'" y="68" width="5" height="4" fill="#888"/>'}).join('')+'<text x="47" y="136" font-size="10" font-weight="700" fill="var(--ts)" text-anchor="middle">4 × 1,5 V = 6 V</text><text x="92" y="79" font-size="12" font-weight="800" fill="#E24B4A">+</text><text x="92" y="101" font-size="14" font-weight="800" fill="#2b2b2b">−</text></g>';
+ /* fils */
+ var sf=(st.sel==='fil'&&!st.hole&&!st.game);
+ function wire(c1,y1,c2,y2,col){return '<g data-c="fil" style="cursor:pointer"><path d="M'+X(c1)+' '+y1+'L'+X(c2)+' '+y2+'" stroke="'+(sf?'#e8871e':'rgba(0,0,0,.25)')+'" stroke-width="'+(sf?9:7)+'" stroke-linecap="round" fill="none"/><path d="M'+X(c1)+' '+y1+'L'+X(c2)+' '+y2+'" stroke="'+col+'" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="'+X(c1)+'" cy="'+y1+'" r="4.5" fill="'+col+'" stroke="#222"/><circle cx="'+X(c2)+'" cy="'+y2+'" r="4.5" fill="'+col+'" stroke="#222"/></g>'}
+ s+=wire(4,RL.r1,4,150,'#E24B4A')+wire(10,RL.r2,10,150,'#2b2b2b');
+ /* résistance c4 -> c9 (rangée c) */
+ var sr=(st.sel==='res'&&!st.hole&&!st.game),yR=Yr('T',2);
+ s+='<g data-c="res" style="cursor:pointer"><line x1="'+X(4)+'" y1="'+yR+'" x2="'+X(9)+'" y2="'+yR+'" stroke="#8f8f8a" stroke-width="3"/><rect x="'+(X(4)+22)+'" y="'+(yR-8)+'" width="'+(X(9)-X(4)-44)+'" height="16" rx="8" fill="#d9b98a" stroke="'+(sr?'#e8871e':'#6b4a1a')+'" stroke-width="'+(sr?3.5:1.8)+'"/>'+[['#d33',8],['#d33',22],['#7a3b12',36],['#d4a72c',58]].map(function(b){return '<rect x="'+(X(4)+22+b[1])+'" y="'+(yR-8)+'" width="6" height="16" fill="'+b[0]+'"/>'}).join('')+'<circle cx="'+X(4)+'" cy="'+yR+'" r="4" fill="#8f8f8a"/><circle cx="'+X(9)+'" cy="'+yR+'" r="4" fill="#8f8f8a"/><text x="'+((X(4)+X(9))/2)+'" y="'+(yR-14)+'" font-size="11" font-weight="700" fill="#333" text-anchor="middle">220 Ω</text></g>';
+ /* LED colonnes 9 (anode) et 10 (cathode), rangée e */
+ var sl=(st.sel==='led'&&!st.hole&&!st.game),yL=Yr('T',4),cxL=(X(9)+X(10))/2;
+ s+='<g data-c="led" style="cursor:pointer"><line x1="'+X(9)+'" y1="'+yL+'" x2="'+X(9)+'" y2="'+(yL-14)+'" stroke="#999" stroke-width="3"/><line x1="'+X(10)+'" y1="'+yL+'" x2="'+X(10)+'" y2="'+(yL-8)+'" stroke="#999" stroke-width="3"/><circle cx="'+cxL+'" cy="'+(yL-24)+'" r="15" fill="#e24b4a" stroke="'+(sl?'#e8871e':'#7a1c1b')+'" stroke-width="'+(sl?4:2)+'"/><circle cx="'+(cxL-5)+'" cy="'+(yL-30)+'" r="4.5" fill="#fff" opacity=".7"/><text x="'+(X(9)-9)+'" y="'+(yL-8)+'" font-size="12" font-weight="800" fill="#E24B4A" text-anchor="middle">+</text><text x="'+(X(10)+10)+'" y="'+(yL-6)+'" font-size="14" font-weight="800" fill="#333" text-anchor="middle">−</text></g>';
+ /* bouton cols 18 et 20, e/f */
+ var sb=(st.sel==='btn'&&!st.hole&&!st.game);
+ s+='<g data-c="btn" style="cursor:pointer">'+[[18,Yr('T',4)],[20,Yr('T',4)],[18,Yr('B',0)],[20,Yr('B',0)]].map(function(p){return '<line x1="'+X(p[0])+'" y1="'+p[1]+'" x2="'+X(p[0])+'" y2="'+(p[1]<260?p[1]+10:p[1]-10)+'" stroke="#999" stroke-width="3"/>'}).join('')+'<rect x="'+(X(18)-12)+'" y="242" width="'+(X(20)-X(18)+24)+'" height="40" rx="6" fill="#2b2b2b" stroke="'+(sb?'#e8871e':'#000')+'" stroke-width="'+(sb?4:2)+'"/><circle cx="'+((X(18)+X(20))/2)+'" cy="262" r="12" fill="#c9302c" stroke="#7a1c1b" stroke-width="2"/></g>';
+ /* badges */
+ var B={rail:[X(2),50],col:[X(7)+14,106],canal:[130,262],trou:[X(12)+14,Yr('T',2)+10],rep:[X(1)-14,132],fil:[X(4)+12,108],pile:[12,60],res:[X(6)+6,Yr('T',2)+36],led:[cxL+22,Yr('T',4)-44],btn:[X(21)+6,242]};
+ CP.forEach(function(cc){var b=B[cc.id],on=st.sel===cc.id&&!st.hole;s+='<g data-c="'+cc.id+'" style="cursor:pointer"><circle cx="'+b[0]+'" cy="'+b[1]+'" r="11" fill="'+(on?'#e8871e':'#185FA5')+'" stroke="#fff" stroke-width="2"/><text x="'+b[0]+'" y="'+(b[1]+4.5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+cc.n+'</text></g>'});
+ /* sélection de trou : anneau */
+ [st.hole,st.ta].forEach(function(k){if(!k)return;var p=parse(k),px=X(p[2]),py=p[0]==='r'?RL[p[1]]:Yr(p[1],(p[1]==='T'?RT:RB).indexOf(p[3]));s+='<circle cx="'+px+'" cy="'+py+'" r="9" fill="none" stroke="#185FA5" stroke-width="3"/>'});
+ return s}
+function info(){var h;
+ if(st.test){return '<h3 class="ch">Test de continuité</h3><div class="afc"><p class="arole">'+(st.ta?'Premier trou : '+esc(addr(parse(st.ta)))+'. Cliquez sur un deuxième trou.':'Cliquez sur deux trous : je vous dis s’ils sont reliés.')+'</p>'+(st.tres?'<p>'+st.tres+'</p>':'')+'</div>'}
+ if(st.hole){var p=parse(st.hole),t;
+  if(p[0]==='r')t='Trou du rail '+(p[1]==='r1'||p[1]==='r4'?'+ (rouge)':'− (bleu)')+', colonne '+p[2]+'. Tous les trous de cette ligne sont reliés : c’est une même ligne d’alimentation.';
+  else{var L=p[1]==='T'?RT:RB;t='Trou '+p[3]+p[2]+' : relié aux 4 autres trous de la colonne '+p[2]+', moitié '+(p[1]==='T'?'du haut (a à e)':'du bas (f à j)')+' : '+L.map(function(x){return x+p[2]}).join(', ')+'. Il n’est pas relié aux trous voisins des autres colonnes, ni à l’autre moitié de la colonne.'}
+  return '<h3 class="ch">Trou sélectionné</h3><div class="afc"><div class="afh"><span class="afn">'+(p[0]==='r'?'rail':p[3]+p[2])+'</span><b>Contacts reliés</b></div><p>'+esc(t)+'</p></div>'}
+ var c=byId(st.sel);
+ return '<h3 class="ch">Fiche du composant</h3><div class="afc"><div class="afh"><span class="afn">'+c.n+'</span><b>'+esc(c.nom)+'</b></div><p class="arole">'+esc(c.role)+'</p><ul>'+c.say.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="aat"><b>Dans nos ateliers</b><span>'+esc(c.at)+'</span></div></div>'}
+function render(){
+ $('bsvg').innerHTML=draw();
+ $('binfo').innerHTML=info();
+ $('blist').innerHTML=CP.map(function(c){return '<button type="button" data-c="'+c.id+'"'+(st.sel===c.id&&!st.hole&&!st.test?' class="on"':'')+'><span class="afn">'+c.n+'</span> '+esc(c.nom)+'</button>'}).join('');
+ $('bfil').innerHTML=['game'].map(function(k){var on=k==='test'?st.test:k==='game'?st.game:(st.f===k&&!st.test&&!st.game);return '<button type="button" data-f="'+k+'"'+(on?' class="on"':'')+'>'+FL[k]+'</button>'}).join('');
+ var g=$('bgame');if(st.game){g.style.display='';g.innerHTML='<b>🎯 Clique sur : '+esc(byId(st.target).nom)+'</b><span> · score '+st.score+' / '+st.tot+'</span>'+(st.fb?'<p>'+st.fb+'</p>':'')}else g.style.display='none'}
+function pick(){var o=CP.filter(function(c){return c.id!==st.target});st.target=o[Math.floor(Math.random()*o.length)].id}
+function click(e){var t=e.target.closest('[data-f],[data-c],[data-h]');if(!t)return;
+ if(t.hasAttribute('data-f')){var k=t.getAttribute('data-f');st.hole=null;st.ta=null;st.tres='';
+  if(k==='test'){st.test=!st.test;st.game=false}else if(k==='game'){st.game=!st.game;st.test=false;st.fb='';st.score=0;st.tot=0;if(st.game)pick()}else{st.f=k;st.test=false;st.game=false}
+  render();return}
+ if(t.hasAttribute('data-h')){if(st.game)return;var hk=t.getAttribute('data-h');
+  if(st.test){if(!st.ta){st.ta=hk;st.tres=''}else{var a=parse(st.ta),b=parse(hk),ok=linked(a,b),why;
+    if(ok)why=a[0]==='r'?'même ligne d’alimentation':'même colonne, même moitié';
+    else if(a[0]==='m'&&b[0]==='m'&&a[2]===b[2])why='même colonne, mais de part et d’autre de la rainure';
+    else if(a[0]==='m'&&b[0]==='m'&&a[1]===b[1])why='colonnes différentes : les rangées ne sont pas reliées entre elles';
+    else why='trous de zones différentes (rail ou colonne)';
+    st.tres=(ok?'✓ <b>Reliés</b> : ':'✗ <b>Non reliés</b> : ')+esc(addr(a))+' et '+esc(addr(b))+' ('+why+').';st.ta=null}
+   render();return}
+  st.hole=hk;render();return}
+ var id=t.getAttribute('data-c');
+ if(st.game){st.tot++;if(id===st.target){st.score++;st.fb='✓ Bravo : c’est bien '+esc(byId(id).nom)+'.';pick()}else{st.fb='✗ Non, tu as cliqué sur « '+esc(byId(id).nom)+' ». Essaie encore ou regarde la fiche.'}st.sel=id;st.hole=null;render();return}
+ st.test=false;st.sel=id;st.hole=null;st.f='tout';render()}
+var built=false;
+window.breadBuild=function(){var a=$('bread');if(!built){built=true;a.addEventListener('click',click)}render()};
+})();
 </script>
 <div id="legacy">
 <p class="desc" id="desc"></p>
@@ -9094,8 +9233,8 @@ window.QUIZ=QZ})();
 /* ===================== Navigation par ateliers et pages projets ===================== */
 (function(){
   var X=EX,$=function(i){return document.getElementById(i)},esc=X.esc;
-  var LEG=[['1','un','1 LED + résistance'],['2','serie','2 LED en série'],['2','par','2 LED en parallèle'],['3','bp1','1 bouton + 1 LED'],['3','bp2','2 boutons + 2 LED en parallèle'],['4','anat','Anatomie de l’Arduino Uno : la carte et ses composants'],['4','blink','Programme Blink'],['4','ard','Interactivité avec un bouton'],['4','feu','Mini-projet : feu tricolore'],['5','cinq','Montage organisé de 5 LED'],['5','chen','Le chenillard'],['5','pat','Patterns lumineux']];
-  var LO={'1':'Objectif : allumer une LED avec des piles et comprendre le rôle de la résistance.','2':'Objectif : maîtriser la plaque d’essai (breadboard) pour organiser les circuits.','3':'Objectif : contrôler les LED avec des boutons poussoirs.','4':'Objectif : découvrir la carte Arduino et programmer notre premier circuit intelligent.','5':'Objectif : créer des jeux de lumières avec 5 LED.'};
+  var LEG=[['1','bread','Anatomie de la breadboard et de ses composants'],['1','un','1 LED + résistance'],['2','serie','2 LED en série'],['2','par','2 LED en parallèle'],['3','bp1','1 bouton + 1 LED'],['3','bp2','2 boutons + 2 LED en parallèle'],['4','anat','Anatomie de l’Arduino Uno : la carte et ses composants'],['4','blink','Programme Blink'],['4','ard','Interactivité avec un bouton'],['4','feu','Mini-projet : feu tricolore'],['5','cinq','Montage organisé de 5 LED'],['5','chen','Le chenillard'],['5','pat','Patterns lumineux']];
+  var LO={'1':'Objectif : découvrir la breadboard et ses composants, puis allumer une LED avec des piles et comprendre le rôle de la résistance.','2':'Objectif : maîtriser la plaque d’essai (breadboard) pour organiser les circuits.','3':'Objectif : contrôler les LED avec des boutons poussoirs.','4':'Objectif : découvrir la carte Arduino et programmer notre premier circuit intelligent.','5':'Objectif : créer des jeux de lumières avec 5 LED.'};
   var LT={'1':'L’électricité dans notre vie','2':'Le breadboard, notre établi électronique','3':'Les boutons, ajouter l’interactivité','4':'Arduino, notre cerveau électronique','5':'Festival de lumières avec Arduino'};
   var cur=null,raf=null,lastDraw=0,lastTs=0,hlKey='',CODE=[];
   function ats(){var a=['1','2','3','4','5'],n={};X.PROJS.forEach(function(p){n[p.at]=1});Object.keys(n).map(Number).sort(function(a,b){return a-b}).forEach(function(k){a.push(String(k))});return a}
@@ -9130,14 +9269,14 @@ window.QUIZ=QZ})();
     var ch=$('prnav').querySelector('.qz');if(ch)ch.textContent='✔ Quiz de fin d’atelier'+qBest(s.at)}
   function qClear(){qState.qs.forEach(function(x,i){var box=$('quiz').querySelector('.qq[data-i="'+i+'"]');[].forEach.call(box.querySelectorAll('label'),function(l){l.className=''});var e=box.querySelector('.qe');e.style.display='none'})}
   function showQuiz(at){if(!QUIZ[at])return;stopProj();clearInterval(TM);clearTimeout(TM);TM=null;cur=at;curId='quiz'+at;
-    $('anat').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('home').style.display='none';$('matbox').style.display='none';$('athead').style.display='';$('prnav').style.display='';
+    $('anat').style.display=$('bread').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('home').style.display='none';$('matbox').style.display='none';$('athead').style.display='';$('prnav').style.display='';
     [].forEach.call($('prnav').children,function(b){b.className=b.getAttribute('data-quiz')?'qz on':''});
     qRender(at);$('quiz').style.display='';try{history.replaceState(null,'','#quiz-'+at)}catch(e){}window.scrollTo({top:0});
     var a=ats(),ai=a.indexOf(at);$('mvP0').disabled=false;$('mvP1').disabled=ai===a.length-1;$('mvA0').disabled=ai===0;$('mvA1').disabled=ai===a.length-1}
   function showAt(){$('quiz').style.display='none';$('home').style.display='none';$('athead').style.display='';$('prnav').style.display='';document.documentElement.classList.remove('ishome')}
   var GR=[['Bases','Ateliers 1 à 3','Électricité, breadboard et boutons : on comprend le circuit avant d’écrire du code.',['1','2','3']],['Arduino','Ateliers 4 à 17','La carte Arduino et ses composants, premiers programmes, jeux de lumières, entrées et sorties, capteurs, écran LCD, son, servomoteur et radar : des projets complets pas à pas.',['4','5','6','7','8','9','10','11','12','13','14','15','16','17']],['Robots','Ateliers 18 à 23','Robot à deux moteurs : pilotage, danse, exploration, suivi de ligne, tout-terrain et optimisation.',['18','19','20','21','22','23']]];
   function goHome(){stopProj();clearInterval(TM);clearTimeout(TM);TM=null;curId=null;cur='';nav();
-    $('quiz').style.display='none';$('anat').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('athead').style.display='none';$('prnav').style.display='none';$('matbox').style.display='none';document.documentElement.classList.add('ishome');$('mvP0').disabled=$('mvA0').disabled=true;$('mvP1').disabled=$('mvA1').disabled=false;
+    $('quiz').style.display='none';$('anat').style.display=$('bread').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('athead').style.display='none';$('prnav').style.display='none';$('matbox').style.display='none';document.documentElement.classList.add('ishome');$('mvP0').disabled=$('mvA0').disabled=true;$('mvP1').disabled=$('mvA1').disabled=false;
     var np=0,na=ats().length;ats().forEach(function(a){np+=items(a).length});
     var h='<div class="hero"><h1>Guide animateur robotique</h1><p>Simulateur interactif pour animer les ateliers : on câble, on programme et on observe le circuit, le code qui s’exécute et les mesures en direct.</p><div class="hs"><div><b>'+na+'</b><span>ateliers</span></div><div><b>'+np+'</b><span>projets simulés</span></div><div><b>3</b><span>niveaux : Bases · Arduino · Robots</span></div></div><p style="margin-top:12px;font-size:13px">Parcours conseillé : commencer par l’atelier 1, puis avancer dans l’ordre. Réalisé par Pr Abdeslam RAMI.</p></div>';
     GR.forEach(function(g){h+='<section class="hsec" data-g="'+gOf(g[3][0])+'"><h2><button type="button" data-hat="'+g[3][0]+'" title="Ouvrir l’atelier '+g[3][0]+'">'+g[0]+'</button> <span style="font-weight:400;font-size:13px;color:var(--ts)">· '+g[1]+'</span></h2><p>'+g[2]+'</p><div class="hgrid">'+g[3].filter(function(a){return ats().indexOf(a)>=0}).map(function(a){var o=X.AT[a],ob=(o&&o.obj?o.obj:(LO[a]||'')).replace(/^Objectif\s*:\s*/i,''),n=items(a).length;ob=ob.charAt(0).toUpperCase()+ob.slice(1);return '<button class="hcard" data-hat="'+a+'"><span class="n">'+a+'</span><span><h3>'+esc(atTitle(a))+'</h3><p>'+esc(ob)+'</p><small>'+n+' projet'+(n>1?'s':'')+' →</small></span></button>'}).join('')+'</div></section>'});
@@ -9156,7 +9295,8 @@ window.QUIZ=QZ})();
   function chkUi(){var c=document.querySelectorAll('#pchkl input'),n=0;[].forEach.call(c,function(i){if(i.checked)n++});$('pchks').textContent='Vérifier mon montage ('+n+' / '+c.length+')';$('pchkr').textContent=c.length&&n===c.length?'✓ Montage validé : vous pouvez lancer le programme.':''}
   function mark(id){curId=id;mvUi();[].forEach.call($('prnav').children,function(b){b.className=b.getAttribute('data-quiz')?'qz':(b.getAttribute('data-id')===id?'on':'')});try{history.replaceState(null,'','#'+id)}catch(e){}}
   function stopProj(){X.R=null;if(raf){cancelAnimationFrame(raf);raf=null}X.sound(0)}
-  function open(t){$('quiz').style.display='none';mark(t.id);$('anat').style.display=t.id==='anat'?'':'none';
+  function open(t){$('quiz').style.display='none';mark(t.id);$('anat').style.display=t.id==='anat'?'':'none';$('bread').style.display=t.id==='bread'?'':'none';
+    if(t.id==='bread'){stopProj();clearInterval(TM);clearTimeout(TM);TM=null;$('legacy').style.display='none';$('proj').style.display='none';window.breadBuild();return}
     if(t.id==='anat'){stopProj();clearInterval(TM);clearTimeout(TM);TM=null;$('legacy').style.display='none';$('proj').style.display='none';window.anatBuild();return}
     if(t.leg){stopProj();$('legacy').style.display='';$('proj').style.display='none';setMode(t.id);lchkBuild(t.id);return}
     clearInterval(TM);clearTimeout(TM);TM=null;$('legacy').style.display='none';$('proj').style.display='';build(t.p)}
