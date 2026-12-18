@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Robotique – Guide de l’animateur – Pr Abdeslam RAMI</title>
+<title>Robotique – Guide de l’animateur</title>
 <style>
 :root{--bg:#fff;--tp:#1f1e1d;--ts:#5f5e5a;--bn:#f1efe8;--bs:#b4b2a9;--bst:#888780;--s0:#e8e6dc;--ba:#E6F1FB;--ta:#185FA5;--boa:#85B7EB;--bw:#FAEEDA;--tw:#633806;--bd:#FCEBEB;--td:#791F1F;--bg2:#EAF3DE;--tg:#27500A;--gb:#E6F1FB;--gbx:#185FA5;--ga:#E1F5EE;--gax:#0F6E56;--gr:#FAEEDA;--grx:#9A5A0B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1a19;--tp:#ece9e0;--ts:#b4b2a9;--bn:#2c2c2a;--bs:#5f5e5a;--bst:#888780;--s0:#1f1f1e;--ba:#042C53;--ta:#B5D4F4;--boa:#185FA5;--bw:#412402;--tw:#FAC775;--bd:#501313;--td:#F7C1C1;--bg2:#173404;--tg:#C0DD97;--gb:#0f2a45;--gbx:#85B7EB;--ga:#0b2f27;--gax:#6FD1B3;--gr:#3a2610;--grx:#F0B866}}
@@ -9284,7 +9284,7 @@ window.QUIZ=QZ})();
     var np=0,na=ats().length;ats().forEach(function(a){np+=items(a).length});
     var h='<div class="hero"><h1>Robotique – Guide de l’animateur</h1><p>Simulateur interactif pour animer les ateliers : on câble, on programme et on observe le circuit, le code qui s’exécute et les mesures en direct.</p><div class="hs"><div><b>'+na+'</b><span>ateliers</span></div><div><b>'+np+'</b><span>projets simulés</span></div><div><b>3</b><span>niveaux : Bases · Arduino · Robots</span></div></div><p style="margin-top:12px;font-size:13px">Parcours conseillé : commencer par l’atelier 1, puis avancer dans l’ordre. Réalisé par Pr Abdeslam RAMI.</p></div>';
     GR.forEach(function(g){h+='<section class="hsec" data-g="'+gOf(g[3][0])+'"><h2><button type="button" data-hat="'+g[3][0]+'" title="Ouvrir l’atelier '+g[3][0]+'">'+g[0]+'</button> <span style="font-weight:400;font-size:13px;color:var(--ts)">· '+g[1]+'</span></h2><p>'+g[2]+'</p><div class="hgrid">'+g[3].filter(function(a){return ats().indexOf(a)>=0}).map(function(a){var o=X.AT[a],ob=(o&&o.obj?o.obj:(LO[a]||'')).replace(/^Objectif\s*:\s*/i,''),n=items(a).length;ob=ob.charAt(0).toUpperCase()+ob.slice(1);return '<button class="hcard" data-hat="'+a+'"><span class="n">'+a+'</span><span><h3>'+esc(atTitle(a))+'</h3><p>'+esc(ob)+'</p><small>'+n+' projet'+(n>1?'s':'')+' →</small></span></button>'}).join('')+'</div></section>'});
-    h+='<p class="hfoot">Robotique – Guide de l’animateur · Pr Abdeslam RAMI</p>';
+    h+='<p class="hfoot">Robotique – Guide de l’animateur</p>';
     $('home').innerHTML=h;$('home').style.display='';try{history.replaceState(null,'','#accueil')}catch(e){}window.scrollTo({top:0})}
   function seq(){var r=[];ats().forEach(function(a){items(a).forEach(function(x){r.push({at:a,id:x.id})})});return r}
   var curId=null;
@@ -9444,7 +9444,7 @@ window.QUIZ=QZ})();
       if(it.leg){h+='<p>'+esc($('desc').textContent)+'</p>'+svg('sch','Schéma électrique')+svg('bb','Montage sur breadboard');if($('codebox').style.display!=='none')h+='<h3>Code</h3><pre>'+esc($('code').textContent)+'</pre>';h+='<p>'+esc($('note').style.display==='none'?'':$('note').textContent)+'</p>'}
       else{for(var k=0;k<150;k++)X.R.step(20);draw();h+='<p>'+esc($('pdesc').textContent)+'</p>'+svg('pw','Schéma de câblage')+svg('pbb','Montage sur breadboard')+(it.p.robot?svg('par','Terrain du robot'):'')+'<h3>Code</h3><pre>'+esc(CODE.map(function(c){return c.t}).join('\n'))+'</pre><p>'+esc($('pnote').textContent)+'</p>'}
       var s=document.createElement('section');s.className='psec';s.innerHTML=h;box.appendChild(s)});
-    var ft=document.createElement('p');ft.className='pfoot';ft.textContent='Robotique – Guide de l’animateur – Pr Abdeslam RAMI – exporté le '+new Date().toLocaleDateString('fr-FR');box.appendChild(ft);
+    var ft=document.createElement('p');ft.className='pfoot';ft.textContent='Robotique – Guide de l’animateur – exporté le '+new Date().toLocaleDateString('fr-FR');box.appendChild(ft);
     openAt(at,keep);var th=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light');
     var back=function(){window.removeEventListener('afterprint',back);if(th)document.documentElement.setAttribute('data-theme',th);else document.documentElement.removeAttribute('data-theme');box.innerHTML=''};
     window.addEventListener('afterprint',back);
