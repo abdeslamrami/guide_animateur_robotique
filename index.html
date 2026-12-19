@@ -349,6 +349,9 @@ html[data-theme="dark"] #smenu{background:#262624;color:#eceae3;border-color:#45
 .anx #agame{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--bw);color:var(--tw);font-size:14px}
 .anx #agame p{margin:4px 0 0;font-weight:600}
 #asvg{background:var(--bn);border-radius:12px}
+#rsvg{background:var(--bn);border-radius:12px}
+.anx #rgame{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--bw);color:var(--tw);font-size:14px}
+.anx #rgame p{margin:4px 0 0;font-weight:600}
 </style>
 <script>/* ===== Atelier 4, tâche 1 : anatomie de l'Arduino Uno ===== */
 (function(){
@@ -621,6 +624,92 @@ function click(e){var t=e.target.closest('[data-f],[data-c],[data-h]');if(!t)ret
  st.test=false;st.sel=id;st.hole=null;st.f='tout';render()}
 var built=false;
 window.breadBuild=function(){var a=$('bread');if(!built){built=true;a.addEventListener('click',click)}render()};
+})();
+</script>
+<div id="resis" class="anx" style="display:none">
+<p class="desc">Résistance vue de près : cliquez sur une partie (pastille numérotée) pour voir son rôle. Les quatre bagues de couleur donnent la valeur : ici rouge, rouge, marron, or = 220 Ω.</p>
+<div class="pgrid"><div class="pl"><section class="card"><h3 class="ch">Schéma détaillé de la résistance</h3>
+<div class="tg" id="rfil"></div><div id="rgame" style="display:none"></div>
+<svg id="rsvg" viewBox="0 0 680 440" role="img"><title>Schéma d’une résistance de 220 ohms et du code des couleurs</title></svg>
+<div class="legend"><span><i style="background:#d63a2f"></i>rouge = 2</span><span><i style="background:#7a4a21"></i>marron = × 10</span><span><i style="background:#d4a82a"></i>or = ± 5 %</span></div></section></div>
+<div class="pr"><section class="card" id="rinfo"></section><section class="card"><h3 class="ch">Les 8 parties</h3><div id="rlist" class="alist"></div></section></div></div>
+</div>
+<script>/* ===== Atelier 1, tâche 2 : anatomie d'une résistance ===== */
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var COL=[['noir','#1d1d1b'],['marron','#7a4a21'],['rouge','#d63a2f'],['orange','#ee8a1c'],['jaune','#f1d02c'],['vert','#4c9a3f'],['bleu','#2f6fd6'],['violet','#8456c9'],['gris','#8d8d88'],['blanc','#f4f3ee']];
+var CP=[
+ {id:'pat',n:1,nom:'Pattes (fils de connexion)',role:'Deux fils métalliques qui relient la résistance au circuit.',
+  say:['Pas de sens de branchement : une résistance fonctionne dans les deux sens.','On plie les pattes à angle droit pour les enfoncer dans deux colonnes différentes de la breadboard.','Si les deux pattes sont dans la même colonne, la résistance est court-circuitée : elle ne sert plus à rien.'],
+  at:'Atelier 1 : une patte en colonne 4, l’autre en colonne 9.'},
+ {id:'corps',n:2,nom:'Corps de la résistance',role:'Il contient le matériau qui s’oppose au passage du courant.',
+  say:['Plus le matériau freine le courant, plus la valeur en ohms (Ω) est grande.','Pour nos montages, une résistance de 1/4 W suffit : elle chauffe très peu à 5 V.','La couleur du corps (beige, bleu clair…) ne donne pas la valeur : il faut lire les bagues.'],
+  at:'Atelier 1 : sans résistance, la LED reçoit trop de courant et grille.'},
+ {id:'b1',n:3,nom:'Bague 1 : premier chiffre',role:'La première bague, la plus proche d’une extrémité, donne le premier chiffre.',
+  say:['Rouge = 2 (voir le tableau des couleurs).','On commence la lecture par la bague la plus proche du bord, de l’autre côté de la bague dorée.'],
+  at:'220 Ω : premier chiffre = 2.'},
+ {id:'b2',n:4,nom:'Bague 2 : deuxième chiffre',role:'La deuxième bague donne le deuxième chiffre.',
+  say:['Rouge = 2 encore une fois.','Les deux premières bagues forment donc le nombre 22.'],
+  at:'220 Ω : deuxième chiffre = 2, donc 22.'},
+ {id:'b3',n:5,nom:'Bague 3 : multiplicateur',role:'La troisième bague indique par combien on multiplie le nombre formé par les deux premières.',
+  say:['Marron = × 10 : on ajoute un zéro (rouge × 100, orange × 1 000…).','Calcul : 22 × 10 = 220 Ω.'],
+  at:'220 Ω = 22 × 10.'},
+ {id:'b4',n:6,nom:'Bague 4 : tolérance',role:'La quatrième bague, souvent dorée, indique la précision de la valeur.',
+  say:['Or = ± 5 % : la vraie valeur est entre 209 Ω et 231 Ω. Argent = ± 10 %.','Elle est un peu plus écartée des autres : on la place à droite pour lire de gauche à droite.','Pour allumer une LED, cette petite différence n’a aucune importance.'],
+  at:'Atelier 1 : 220 Ω ± 5 % convient pour une LED sur 5 V.'},
+ {id:'sym',n:7,nom:'Symbole sur le schéma',role:'Sur un schéma électrique, une résistance se dessine par un rectangle.',
+  say:['On la note R (R1, R2…) et sa valeur s’écrit en ohms : 220 Ω, 1 kΩ = 1 000 Ω, 10 kΩ = 10 000 Ω.','Dans le circuit, on la place en série avec la LED : le même courant traverse les deux.','Loi d’Ohm : U = R × I. Pour une même tension, plus R est grande, plus le courant I est petit.'],
+  at:'Atelier 1 : le curseur « Résistance » du simulateur change R et donc le courant dans la LED.'},
+ {id:'tab',n:8,nom:'Tableau des couleurs',role:'Il donne la valeur de chaque couleur : de 0 (noir) à 9 (blanc).',
+  say:['Noir 0, marron 1, rouge 2, orange 3, jaune 4, vert 5, bleu 6, violet 7, gris 8, blanc 9.','Exemple : jaune, violet, rouge = 47 × 100 = 4 700 Ω = 4,7 kΩ.','Exemple : marron, noir, orange = 10 × 1 000 = 10 kΩ.'],
+  at:'À toi : lis les bagues d’une vraie résistance avant de la brancher.'}
+];
+var SEL_BAND={b1:2,b2:2,b3:1};
+var st={sel:'pat',f:'tout',game:false,target:null,score:0,tot:0,fb:''};
+var FL={game:'🎯 Jeu : trouve le composant'};
+function byId(id){return CP.filter(function(c){return c.id===id})[0]}
+function draw(){var s='',o=function(id){return st.sel===id&&!st.game},ST=function(id){return o(id)?'#e8871e':'rgba(0,0,0,.28)'},SW=function(id){return o(id)?3.5:1.5};
+ /* pattes */
+ s+='<g data-c="pat" style="cursor:pointer"><rect x="40" y="119" width="140" height="12" rx="6" fill="#b9b8b2" stroke="'+(o('pat')?'#e8871e':'#8d8c86')+'" stroke-width="'+(o('pat')?3:1)+'"/><rect x="500" y="119" width="140" height="12" rx="6" fill="#b9b8b2" stroke="'+(o('pat')?'#e8871e':'#8d8c86')+'" stroke-width="'+(o('pat')?3:1)+'"/></g>';
+ /* corps */
+ s+='<g data-c="corps" style="cursor:pointer"><rect x="170" y="85" width="340" height="80" rx="34" fill="#e3cda5" stroke="'+(o('corps')?'#e8871e':'#a8895a')+'" stroke-width="'+(o('corps')?4:2)+'"/></g>';
+ /* bagues */
+ [['b1',212,'#d63a2f'],['b2',262,'#d63a2f'],['b3',312,'#7a4a21'],['b4',440,'#d4a82a']].forEach(function(b){var on=o(b[0]);
+  s+='<g data-c="'+b[0]+'" style="cursor:pointer"><rect x="'+b[1]+'" y="85" width="26" height="80" fill="'+b[2]+'" stroke="'+(on?'#e8871e':'rgba(0,0,0,.35)')+'" stroke-width="'+(on?4:1.5)+'"/></g>'});
+ /* coins arrondis recouvrant les bagues extérieures non concernées : le corps passe au-dessus du bord */
+ /* badges */
+ var B={pat:[90,100],corps:[184,70],b1:[225,70],b2:[275,70],b3:[325,70],b4:[453,70],sym:[60,215],tab:[30,320]};
+ /* symbole */
+ s+='<g data-c="sym" style="cursor:pointer"><line x1="50" y1="256" x2="110" y2="256" stroke="var(--tp)" stroke-width="3"/><rect x="110" y="240" width="100" height="32" fill="none" stroke="'+(o('sym')?'#e8871e':'var(--tp)')+'" stroke-width="'+(o('sym')?4:3)+'"/><line x1="210" y1="256" x2="270" y2="256" stroke="var(--tp)" stroke-width="3"/><text x="160" y="231" font-size="15" font-weight="700" text-anchor="middle" fill="var(--tp)">R</text><text x="160" y="296" font-size="14" font-weight="700" text-anchor="middle" fill="#185FA5">220 Ω</text></g>';
+ /* lecture */
+ s+='<text x="330" y="226" font-size="13" fill="var(--ts)">Lecture des bagues :</text>';
+ [['#d63a2f','2','b1'],['#d63a2f','2','b2'],['#7a4a21','× 10','b3'],['#d4a82a','± 5 %','b4']].forEach(function(b,i){var x=340+i*82,on=st.sel===b[2]&&!st.game;
+  s+='<g data-c="'+b[2]+'" style="cursor:pointer"><circle cx="'+(x+10)+'" cy="252" r="12" fill="'+b[0]+'" stroke="'+(on?'#e8871e':'rgba(0,0,0,.35)')+'" stroke-width="'+(on?4:1.5)+'"/><text x="'+(x+10)+'" y="285" font-size="14" font-weight="700" text-anchor="middle" fill="var(--tp)">'+b[1]+'</text></g>'});
+ s+='<text x="330" y="312" font-size="15" font-weight="700" fill="var(--tp)">22 × 10 = 220 Ω (± 5 %)</text>';
+ /* tableau des couleurs */
+ s+='<g data-c="tab" style="cursor:pointer"><rect x="14" y="326" width="652" height="104" rx="10" fill="none" stroke="'+(o('tab')?'#e8871e':'rgba(0,0,0,.18)')+'" stroke-width="'+(o('tab')?3.5:1.5)+'"/>';
+ COL.forEach(function(c,i){var x=26+i*63;
+  s+='<rect x="'+x+'" y="344" width="55" height="38" rx="6" fill="'+c[1]+'" stroke="rgba(0,0,0,.3)"/><text x="'+(x+27.5)+'" y="402" font-size="15" font-weight="800" text-anchor="middle" fill="var(--tp)">'+i+'</text><text x="'+(x+27.5)+'" y="420" font-size="11" text-anchor="middle" fill="var(--ts)">'+c[0]+'</text>'});
+ s+='</g>';
+ CP.forEach(function(cc){var b=B[cc.id],on=st.sel===cc.id&&!st.game;if(cc.id==='tab')b=[30,322];s+='<g data-c="'+cc.id+'" style="cursor:pointer"><circle cx="'+b[0]+'" cy="'+b[1]+'" r="11" fill="'+(on?'#e8871e':'#185FA5')+'" stroke="#fff" stroke-width="2"/><text x="'+b[0]+'" y="'+(b[1]+4.5)+'" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">'+cc.n+'</text></g>'});
+ return s}
+function info(){var c=byId(st.sel);
+ return '<h3 class="ch">Fiche du composant</h3><div class="afc"><div class="afh"><span class="afn">'+c.n+'</span><b>'+esc(c.nom)+'</b></div><p class="arole">'+esc(c.role)+'</p><ul>'+c.say.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="aat"><b>Dans le montage</b>'+esc(c.at)+'</div></div>'}
+function render(){
+ $('rsvg').innerHTML=draw();
+ $('rinfo').innerHTML=info();
+ $('rlist').innerHTML=CP.map(function(c){return '<button type="button" data-c="'+c.id+'"'+(st.sel===c.id&&!st.game?' class="on"':'')+'><span class="afn">'+c.n+'</span> '+esc(c.nom)+'</button>'}).join('');
+ $('rfil').innerHTML='<button type="button" data-f="game"'+(st.game?' class="on"':'')+'>'+FL.game+'</button>';
+ var g=$('rgame');if(st.game){g.style.display='';g.innerHTML='<b>🎯 Clique sur : '+esc(byId(st.target).nom)+'</b><span> · score '+st.score+' / '+st.tot+'</span>'+(st.fb?'<p>'+st.fb+'</p>':'')}else g.style.display='none'}
+function pick(){var o=CP.filter(function(c){return c.id!==st.target});st.target=o[Math.floor(Math.random()*o.length)].id}
+function click(e){var t=e.target.closest('[data-f],[data-c]');if(!t)return;
+ if(t.hasAttribute('data-f')){st.game=!st.game;st.fb='';st.score=0;st.tot=0;if(st.game)pick();render();return}
+ var id=t.getAttribute('data-c');
+ if(st.game){st.tot++;if(id===st.target){st.score++;st.fb='✓ Bravo : c’est bien « '+esc(byId(id).nom)+' ».';pick()}else{st.fb='✗ Non, tu as cliqué sur « '+esc(byId(id).nom)+' ». Essaie encore ou regarde la fiche.'}st.sel=id;render();return}
+ st.sel=id;render()}
+var built=false;
+window.resBuild=function(){var a=$('resis');if(!built){built=true;a.addEventListener('click',click)}render()};
 })();
 </script>
 <div id="legacy">
@@ -9236,8 +9325,8 @@ window.QUIZ=QZ})();
 /* ===================== Navigation par ateliers et pages projets ===================== */
 (function(){
   var X=EX,$=function(i){return document.getElementById(i)},esc=X.esc;
-  var LEG=[['1','bread','Anatomie de la breadboard et de ses composants'],['1','un','1 LED + résistance'],['2','serie','2 LED en série'],['2','par','2 LED en parallèle'],['3','bp1','1 bouton + 1 LED'],['3','bp2','2 boutons + 2 LED en parallèle'],['4','anat','Anatomie de l’Arduino Uno : la carte et ses composants'],['4','blink','Programme Blink'],['4','ard','Interactivité avec un bouton'],['4','feu','Mini-projet : feu tricolore'],['5','cinq','Montage organisé de 5 LED'],['5','chen','Le chenillard'],['5','pat','Patterns lumineux']];
-  var LO={'1':'Objectif : découvrir la breadboard et ses composants, puis allumer une LED avec des piles et comprendre le rôle de la résistance.','2':'Objectif : maîtriser la plaque d’essai (breadboard) pour organiser les circuits.','3':'Objectif : contrôler les LED avec des boutons poussoirs.','4':'Objectif : découvrir la carte Arduino et programmer notre premier circuit intelligent.','5':'Objectif : créer des jeux de lumières avec 5 LED.'};
+  var LEG=[['1','bread','Anatomie de la breadboard et de ses composants'],['1','resis','Anatomie d’une résistance et code des couleurs'],['1','un','1 LED + résistance'],['2','serie','2 LED en série'],['2','par','2 LED en parallèle'],['3','bp1','1 bouton + 1 LED'],['3','bp2','2 boutons + 2 LED en parallèle'],['4','anat','Anatomie de l’Arduino Uno : la carte et ses composants'],['4','blink','Programme Blink'],['4','ard','Interactivité avec un bouton'],['4','feu','Mini-projet : feu tricolore'],['5','cinq','Montage organisé de 5 LED'],['5','chen','Le chenillard'],['5','pat','Patterns lumineux']];
+  var LO={'1':'Objectif : découvrir la breadboard, la résistance et leurs composants, puis allumer une LED avec des piles et comprendre le rôle de la résistance.','2':'Objectif : maîtriser la plaque d’essai (breadboard) pour organiser les circuits.','3':'Objectif : contrôler les LED avec des boutons poussoirs.','4':'Objectif : découvrir la carte Arduino et programmer notre premier circuit intelligent.','5':'Objectif : créer des jeux de lumières avec 5 LED.'};
   var LT={'1':'L’électricité dans notre vie','2':'Le breadboard, notre établi électronique','3':'Les boutons, ajouter l’interactivité','4':'Arduino, notre cerveau électronique','5':'Festival de lumières avec Arduino'};
   var cur=null,raf=null,lastDraw=0,lastTs=0,hlKey='',CODE=[];
   function ats(){var a=['1','2','3','4','5'],n={};X.PROJS.forEach(function(p){n[p.at]=1});Object.keys(n).map(Number).sort(function(a,b){return a-b}).forEach(function(k){a.push(String(k))});return a}
@@ -9272,14 +9361,14 @@ window.QUIZ=QZ})();
     var ch=$('prnav').querySelector('.qz');if(ch)ch.textContent='✔ Quiz de fin d’atelier'+qBest(s.at)}
   function qClear(){qState.qs.forEach(function(x,i){var box=$('quiz').querySelector('.qq[data-i="'+i+'"]');[].forEach.call(box.querySelectorAll('label'),function(l){l.className=''});var e=box.querySelector('.qe');e.style.display='none'})}
   function showQuiz(at){if(!QUIZ[at])return;stopProj();clearInterval(TM);clearTimeout(TM);TM=null;cur=at;curId='quiz'+at;
-    $('anat').style.display=$('bread').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('home').style.display='none';$('matbox').style.display='none';$('athead').style.display='';$('prnav').style.display='';
+    $('anat').style.display=$('bread').style.display=$('resis').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('home').style.display='none';$('matbox').style.display='none';$('athead').style.display='';$('prnav').style.display='';
     [].forEach.call($('prnav').children,function(b){b.className=b.getAttribute('data-quiz')?'qz on':''});
     qRender(at);$('quiz').style.display='';try{history.replaceState(null,'','#quiz-'+at)}catch(e){}window.scrollTo({top:0});
     var a=ats(),ai=a.indexOf(at);$('mvP0').disabled=false;$('mvP1').disabled=ai===a.length-1;$('mvA0').disabled=ai===0;$('mvA1').disabled=ai===a.length-1}
   function showAt(){$('quiz').style.display='none';$('home').style.display='none';$('athead').style.display='';$('prnav').style.display='';document.documentElement.classList.remove('ishome')}
   var GR=[['Bases','Ateliers 1 à 3','Électricité, breadboard et boutons : on comprend le circuit avant d’écrire du code.',['1','2','3']],['Arduino','Ateliers 4 à 17','La carte Arduino et ses composants, premiers programmes, jeux de lumières, entrées et sorties, capteurs, écran LCD, son, servomoteur et radar : des projets complets pas à pas.',['4','5','6','7','8','9','10','11','12','13','14','15','16','17']],['Robots','Ateliers 18 à 23','Robot à deux moteurs : pilotage, danse, exploration, suivi de ligne, tout-terrain et optimisation.',['18','19','20','21','22','23']]];
   function goHome(){stopProj();clearInterval(TM);clearTimeout(TM);TM=null;curId=null;cur='';nav();
-    $('quiz').style.display='none';$('anat').style.display=$('bread').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('athead').style.display='none';$('prnav').style.display='none';$('matbox').style.display='none';document.documentElement.classList.add('ishome');$('mvP0').disabled=$('mvA0').disabled=true;$('mvP1').disabled=$('mvA1').disabled=false;
+    $('quiz').style.display='none';$('anat').style.display=$('bread').style.display=$('resis').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('athead').style.display='none';$('prnav').style.display='none';$('matbox').style.display='none';document.documentElement.classList.add('ishome');$('mvP0').disabled=$('mvA0').disabled=true;$('mvP1').disabled=$('mvA1').disabled=false;
     var np=0,na=ats().length;ats().forEach(function(a){np+=items(a).length});
     var h='<div class="hero"><h1>Robotique – Guide de l’animateur</h1><p>Simulateur interactif pour animer les ateliers : on câble, on programme et on observe le circuit, le code qui s’exécute et les mesures en direct.</p><div class="hs"><div><b>'+na+'</b><span>ateliers</span></div><div><b>'+np+'</b><span>projets simulés</span></div><div><b>3</b><span>niveaux : Bases · Arduino · Robots</span></div></div><p style="margin-top:12px;font-size:13px">Parcours conseillé : commencer par l’atelier 1, puis avancer dans l’ordre. Réalisé par Pr Abdeslam RAMI.</p></div>';
     GR.forEach(function(g){h+='<section class="hsec" data-g="'+gOf(g[3][0])+'"><h2><button type="button" data-hat="'+g[3][0]+'" title="Ouvrir l’atelier '+g[3][0]+'">'+g[0]+'</button> <span style="font-weight:400;font-size:13px;color:var(--ts)">· '+g[1]+'</span></h2><p>'+g[2]+'</p><div class="hgrid">'+g[3].filter(function(a){return ats().indexOf(a)>=0}).map(function(a){var o=X.AT[a],ob=(o&&o.obj?o.obj:(LO[a]||'')).replace(/^Objectif\s*:\s*/i,''),n=items(a).length;ob=ob.charAt(0).toUpperCase()+ob.slice(1);return '<button class="hcard" data-hat="'+a+'"><span class="n">'+a+'</span><span><h3>'+esc(atTitle(a))+'</h3><p>'+esc(ob)+'</p><small>'+n+' projet'+(n>1?'s':'')+' →</small></span></button>'}).join('')+'</div></section>'});
@@ -9298,8 +9387,9 @@ window.QUIZ=QZ})();
   function chkUi(){var c=document.querySelectorAll('#pchkl input'),n=0;[].forEach.call(c,function(i){if(i.checked)n++});$('pchks').textContent='Vérifier mon montage ('+n+' / '+c.length+')';$('pchkr').textContent=c.length&&n===c.length?'✓ Montage validé : vous pouvez lancer le programme.':''}
   function mark(id){curId=id;mvUi();[].forEach.call($('prnav').children,function(b){b.className=b.getAttribute('data-quiz')?'qz':(b.getAttribute('data-id')===id?'on':'')});try{history.replaceState(null,'','#'+id)}catch(e){}}
   function stopProj(){X.R=null;if(raf){cancelAnimationFrame(raf);raf=null}X.sound(0)}
-  function open(t){$('quiz').style.display='none';mark(t.id);$('anat').style.display=t.id==='anat'?'':'none';$('bread').style.display=t.id==='bread'?'':'none';
+  function open(t){$('quiz').style.display='none';mark(t.id);$('anat').style.display=t.id==='anat'?'':'none';$('bread').style.display=t.id==='bread'?'':'none';$('resis').style.display=t.id==='resis'?'':'none';
     if(t.id==='bread'){stopProj();clearInterval(TM);clearTimeout(TM);TM=null;$('legacy').style.display='none';$('proj').style.display='none';window.breadBuild();return}
+    if(t.id==='resis'){stopProj();clearInterval(TM);clearTimeout(TM);TM=null;$('legacy').style.display='none';$('proj').style.display='none';window.resBuild();return}
     if(t.id==='anat'){stopProj();clearInterval(TM);clearTimeout(TM);TM=null;$('legacy').style.display='none';$('proj').style.display='none';window.anatBuild();return}
     if(t.leg){stopProj();$('legacy').style.display='';$('proj').style.display='none';setMode(t.id);lchkBuild(t.id);return}
     clearInterval(TM);clearTimeout(TM);TM=null;$('legacy').style.display='none';$('proj').style.display='';build(t.p)}
