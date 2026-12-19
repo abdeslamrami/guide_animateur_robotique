@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Robotique – Guide de l’animateur</title>
+<title>Robotique – Guide de l’animateur : ateliers et simulateur interactif</title>
 <style>
 :root{--bg:#fff;--tp:#1f1e1d;--ts:#5f5e5a;--bn:#f1efe8;--bs:#b4b2a9;--bst:#888780;--s0:#e8e6dc;--ba:#E6F1FB;--ta:#185FA5;--boa:#85B7EB;--bw:#FAEEDA;--tw:#633806;--bd:#FCEBEB;--td:#791F1F;--bg2:#EAF3DE;--tg:#27500A;--gb:#E6F1FB;--gbx:#185FA5;--ga:#E1F5EE;--gax:#0F6E56;--gr:#FAEEDA;--grx:#9A5A0B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1a19;--tp:#ece9e0;--ts:#b4b2a9;--bn:#2c2c2a;--bs:#5f5e5a;--bst:#888780;--s0:#1f1f1e;--ba:#042C53;--ta:#B5D4F4;--boa:#185FA5;--bw:#412402;--tw:#FAC775;--bd:#501313;--td:#F7C1C1;--bg2:#173404;--tg:#C0DD97;--gb:#0f2a45;--gbx:#85B7EB;--ga:#0b2f27;--gax:#6FD1B3;--gr:#3a2610;--grx:#F0B866}}
@@ -314,7 +314,7 @@ html[data-theme="dark"] #smenu{background:#262624;color:#eceae3;border-color:#45
 <header class="topbar">
  <div class="tb-in">
   <div class="brand" id="bhome" role="link" tabindex="0" title="Retour à l’accueil" style="cursor:pointer"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="6" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.5" cy="12" r="1.6" fill="currentColor"/><circle cx="14.5" cy="12" r="1.6" fill="currentColor"/><path d="M12 6V3M8 18v2.5M16 18v2.5M4 12H2M20 12h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-   <div><div class="bt">Robotique – Guide de l’animateur</div><div class="bs">Réalisé par Pr Abdeslam RAMI</div></div></div>
+   <div><div class="bt">Guide animateur robotique</div><div class="bs">Réalisé par Pr Abdeslam RAMI</div></div></div>
   <div class="tb-act"><div class="srch"><input id="qsearch" type="search" placeholder="Rechercher un projet…" aria-label="Rechercher un projet" autocomplete="off"><div id="qres" role="listbox"></div></div><button id="btab" type="button" class="themebtn" title="Mode tableau : simulation seule en plein écran, pour le vidéoprojecteur" aria-label="Mode tableau">▦ <span class="pt">Mode tableau</span></button><button id="bpres" class="themebtn" title="Mode présentation (plein écran, grande police)" aria-label="Mode présentation">▢ <span class="pt">Présenter</span></button><button id="btheme" class="themebtn" aria-label="Basculer mode clair / sombre" title="Mode clair / sombre"><span id="themeic"></span><span id="themetx"></span></button></div>
  </div>
  <nav class="tb-nav" aria-label="Ateliers"><div class="tb-in tb-row"><div class="mv" role="group" aria-label="Déplacement précédent"><button id="mvH" title="Accueil" aria-label="Accueil">⌂</button><button id="mvA0" title="Atelier précédent" aria-label="Atelier précédent">«</button><button id="mvP0" title="Page précédente" aria-label="Page précédente">‹</button></div><div class="atnav" id="atnav"></div><div class="mv" role="group" aria-label="Déplacement suivant"><button id="mvP1" title="Page suivante" aria-label="Page suivante">›</button><button id="mvA1" title="Atelier suivant" aria-label="Atelier suivant">»</button></div></div></nav>
@@ -1088,6 +1088,9 @@ var EX=(function(){
       case 'l298n':[['ENA',q.ena],['IN1',q.in1],['IN2',q.in2],['IN3',q.in3],['IN4',q.in4],['ENB',q.enb]].forEach(function(x){if(x[1]!=null)sig.push(x)});pow=[['GND','GND']];lab=lab||'Pont en H L298N + 2 moteurs';h=128;break;
       default:sig=q.sig||[];pow=q.pow||[];lab=lab||'Module'}
     h=Math.max(h,30+16*Math.max(sig.length,pow.length));return{q:q,sig:sig,pow:pow,h:h,lab:lab}}
+  function declutter(svg){var bb=[].slice.call(svg.querySelectorAll('text')).map(function(t){return{t:t,r:t.getBoundingClientRect()}}).filter(function(o){return o.r.width>0});
+    bb.forEach(function(a){bb.forEach(function(b){if(a===b)return;var ca=(a.r.top+a.r.bottom)/2,cb=(b.r.top+b.r.bottom)/2;if(Math.abs(ca-cb)>a.r.height*.5)return;
+      var ov=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left);if(ov>1&&a.r.left<b.r.left){var k=Math.max(.6,(a.r.width-ov-10)/a.r.width);a.t.style.fontSize=(parseFloat(getComputedStyle(a.t).fontSize)*k).toFixed(1)+'px';a.r=a.t.getBoundingClientRect()}})})}
   X.layout=function(p){var ms=(p.parts||[]).map(mod),y=40,wires=[];
     ms.forEach(function(m){m.y=y;m.sig.forEach(function(s,i){wires.push({lab:s[0],pin:s[1],ym:y+30+16*i,m:m})});m.pow.forEach(function(s,i){s.y=y+30+16*i});y+=m.h+10});
     var n=wires.length,step=n>1?Math.min(14,170/(n-1)):0;
@@ -1103,16 +1106,12 @@ var EX=(function(){
     L.ms.forEach(function(m){m.pow.forEach(function(s){var x=s[1]==='5V'?655:665,c=s[1]==='5V'?'#E24B4A':'#2C2C2A';g+='<path d="M'+(X1+W)+' '+s.y+' H'+x+'" fill="none" stroke="'+c+'" stroke-width="2"/><circle cx="'+x+'" cy="'+s.y+'" r="2.5" fill="'+c+'"/>';if(s[1]==='5V')y5=Math.max(y5,s.y);else yG=Math.max(yG,s.y)})});
     g+='<path d="M655 6 V'+y5+'" stroke="#E24B4A" stroke-width="2.5"/><path d="M665 12 V'+yG+'" stroke="#2C2C2A" stroke-width="2.5"/>';
     L.wires.forEach(function(w,i){var c=WC[i%WC.length];g+='<path d="M140 '+w.ya+' H'+w.lane+' V'+w.ym+' H'+X1+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/><circle cx="140" cy="'+w.ya+'" r="3" fill="'+c+'"/><circle cx="'+X1+'" cy="'+w.ym+'" r="3" fill="'+c+'"/>'});
-    L.ms.forEach(function(m){_stw=0;var ic=icon(R,m,X1+W/2,m.y,m.h,X1+W-8),lb=String(m.lab),fs=12,av=W-16-(_stw?_stw*6.4+12:0),es=function(t,f){return t.length*f*0.58};
-      if(es(lb,fs)>av)lb=lb.replace(/\s*\([^)]*\)\s*$/,'');
-      if(es(lb,fs)>av)fs=Math.max(9.5,fs*av/es(lb,fs));
-      g+='<rect x="'+X1+'" y="'+m.y+'" width="'+W+'" height="'+m.h+'" rx="6" fill="var(--bn)" stroke="var(--bs)" stroke-width="0.8"/><text x="'+(X1+8)+'" y="'+(m.y+16)+'" style="font-size:'+fs.toFixed(1)+'px;font-weight:500" fill="var(--tp)">'+esc(lb)+'</text>';
+    L.ms.forEach(function(m){g+='<rect x="'+X1+'" y="'+m.y+'" width="'+W+'" height="'+m.h+'" rx="6" fill="var(--bn)" stroke="var(--bs)" stroke-width="0.8"/><text x="'+(X1+8)+'" y="'+(m.y+16)+'" style="font-size:12px;font-weight:500" fill="var(--tp)">'+esc(m.lab)+'</text>';
       m.sig.forEach(function(s,i){g+='<text class="ts" x="'+(X1+8)+'" y="'+(m.y+34+16*i)+'" style="font-size:11px">'+esc(s[0])+'</text>'});
       m.pow.forEach(function(s){g+='<text class="ts" x="'+(X1+W-8)+'" y="'+(s.y+4)+'" text-anchor="end" style="font-size:11px">'+esc(s[0])+'</text>'});
-      g+=ic});
+      g+=icon(R,m,X1+W/2,m.y,m.h,X1+W-8)});
     return g};
-  var _stw=0;
-  function icon(R,m,cx,y,h,xr){var q=m.q,g='',cy=y+h/2+6,ST=function(t){_stw=String(t).length;return '<text x="'+xr+'" y="'+(y+16)+'" text-anchor="end" style="font-size:11px" fill="var(--ta)">'+esc(t)+'</text>'};
+  function icon(R,m,cx,y,h,xr){var q=m.q,g='',cy=y+h/2+6,ST=function(t){return '<text x="'+xr+'" y="'+(y+16)+'" text-anchor="end" style="font-size:11px" fill="var(--ta)">'+esc(t)+'</text>'};
     switch(q.t){
       case 'led':var b=R.led(q.pin),c=colOf(q.col);if(b>0)g+='<circle cx="'+cx+'" cy="'+cy+'" r="20" fill="'+c+'" opacity="'+(0.15+0.45*b).toFixed(2)+'"/>';g+='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="'+c+'" fill-opacity="'+(b>0?(0.45+0.55*b).toFixed(2):0.18)+'" stroke="'+c+'" stroke-width="1.5"/>';
         g+=ST((R.pwm[q.pin]!=null?'PWM '+R.pwm[q.pin]:(R.pins[q.pin]?'HIGH':'LOW')));break;
@@ -1177,12 +1176,12 @@ var EX=(function(){
         g+='<path d="M'+xc+' '+(y0+190)+' V'+RAIL(y0,0)+'" fill="none" stroke="'+cat+'" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+xc+'" cy="'+RAIL(y0,0)+'" r="3" fill="'+cat+'"/>';
         g+='<text class="ts" x="'+((x+xc)/2)+'" y="'+(y0+212)+'" text-anchor="middle" style="font-size:10px">LED RGB (R V B + commun)</text>'}
       else if(o.m){var m=o.m,all=m.sig.map(function(s){return{n:s[0],t:bbPin(s[1]),c:wc(),sg:1}}).concat(m.pow.map(function(s){return{n:s[0],t:String(s[1]),c:s[1]==='5V'?red:cat}})),xl=bbX(o.c)-12,xr=bbX(o.c+2*(all.length-1))+12;
-        tint(y0,o.c,o.c+2*(all.length-1),false);g+='<rect x="'+xl+'" y="'+(y0+168)+'" width="'+(xr-xl)+'" height="56" rx="4" fill="var(--s0)" stroke="var(--bst)" stroke-width="1"/>';
+        tint(y0,o.c,o.c+2*(all.length-1),false);g+='<rect x="'+xl+'" y="'+(y0+168)+'" width="'+(xr-xl)+'" height="62" rx="4" fill="var(--s0)" stroke="var(--bst)" stroke-width="1"/>';
         all.forEach(function(a,i){var xx=bbX(o.c+2*i);
           if(a.sg)g+=bbTag(xx,y0+2,a.t,a.c)+wire(xx,y0+17,y0+164,a.c);else g+=wire(xx,a.t==='5V'?RAIL(y0,1):RAIL(y0,0),y0+164,a.c);
           g+='<rect x="'+(xx-2)+'" y="'+(y0+164)+'" width="4" height="6" fill="#B4B2A9"/><text x="'+xx+'" y="'+(y0+179)+'" text-anchor="middle" class="ts" style="font-size:8px">'+esc(a.n.replace(/\s*\(.*\)/,'').slice(0,7))+'</text>'});
-        g+=icon(R,m,(xl+xr)/2,y0+178,30,xr-6).replace(/(<text x="[\d.]+" y=")([\d.]+)(" text-anchor="end" style="font-size:11px" fill="var\(--ta\)">)/,function(a,b,c,d){return b+(y0+219)+d});
-        g+='<text class="ts" x="'+((xl+xr)/2)+'" y="'+(y0+240)+'" text-anchor="middle" style="font-size:10px">'+esc((q.label||m.lab).replace(/\s*\(.*\)/,'').slice(0,24))+'</text>'}
+        g+=icon(R,m,(xl+xr)/2,y0+178,30,xr-6).replace(/(<text x="[\d.]+" y=")([\d.]+)(" text-anchor="end" style="font-size:11px" fill="var\(--ta\)">)/,function(a,b,c,d){return b+(y0+224)+d});
+        g+='<text class="ts" x="'+((xl+xr)/2)+'" y="'+(y0+246)+'" text-anchor="middle" style="font-size:10px">'+esc((q.label||m.lab).replace(/\s*\(.*\)/,'').slice(0,30))+'</text>'}
       else{var x2=bbX(o.c+2),pr=!!X.I[q.in];tint(y0,o.c,o.c+(q.pullup?2:4),true);
         var gb='<g data-hold="'+q.in+'" style="cursor:pointer"><rect x="'+(x-9)+'" y="'+(y0+116)+'" width="'+(x2-x+18)+'" height="38" rx="5" fill="#2C2C2A" stroke="#888780" stroke-width="0.5"/>';
         [x,x2].forEach(function(xx){[122,148].forEach(function(dy){gb+='<rect x="'+(xx-3)+'" y="'+(y0+dy-3)+'" width="6" height="6" fill="#B4B2A9"/>'})});
@@ -1195,8 +1194,8 @@ var EX=(function(){
     B.cards.forEach(function(cd){var m=cd.m,n=m.sig.length+m.pow.length,cx=cd.x+cd.w/2,top=cd.y+30,all=m.sig.map(function(s){return{n:s[0],t:bbPin(s[1]),c:wc()}}).concat(m.pow.map(function(s){return{n:s[0],t:String(s[1]),c:s[1]==='5V'?red:cat}}));
       g+='<rect x="'+cd.x+'" y="'+top+'" width="'+cd.w+'" height="'+cd.h+'" rx="6" fill="var(--bn)" stroke="var(--bs)" stroke-width="0.8"/>';
       all.forEach(function(a,i){var px=cd.x+(cd.w-n*44)/2+22+i*44;g+=bbTag(px,cd.y,a.t,a.c)+'<path d="M'+px+' '+(cd.y+15)+' V'+top+'" stroke="'+a.c+'" stroke-width="2.5"/><circle cx="'+px+'" cy="'+top+'" r="3" fill="'+a.c+'"/><text x="'+px+'" y="'+(top+13)+'" text-anchor="middle" class="ts" style="font-size:9px">'+esc(a.n.replace(/\s*\(.*\)/,'').slice(0,9))+'</text>'});
-      g+=icon(R,m,cx,top+20,m.h,cd.x+cd.w-8);
-      g+='<text x="'+(cd.x+8)+'" y="'+(top+cd.h-7)+'" style="font-size:11px;font-weight:500" fill="var(--tp)">'+esc(m.lab)+'</text>'});
+      g+=icon(R,m,cx,top+20,m.h,cd.x+cd.w-8).replace(/(<text x="[\d.]+" y=")([\d.]+)(" text-anchor="end" style="font-size:11px" fill="var\(--ta\)">)/,function(a,b,c,d){return b+(top+cd.h-7)+d});
+      g+='<text x="'+(cd.x+8)+'" y="'+(top+cd.h-7)+'" style="font-size:'+Math.min(11,Math.max(7,(cd.w-16)/(m.lab.length*.58))).toFixed(1)+'px;font-weight:500" fill="var(--tp)">'+esc(m.lab)+'</text>'});
     return g};
 
   X.checks=function(p){var r=[],has=false,gnd=false;
@@ -9282,9 +9281,9 @@ window.QUIZ=QZ})();
   function goHome(){stopProj();clearInterval(TM);clearTimeout(TM);TM=null;curId=null;cur='';nav();
     $('quiz').style.display='none';$('anat').style.display=$('bread').style.display='none';$('legacy').style.display='none';$('proj').style.display='none';$('athead').style.display='none';$('prnav').style.display='none';$('matbox').style.display='none';document.documentElement.classList.add('ishome');$('mvP0').disabled=$('mvA0').disabled=true;$('mvP1').disabled=$('mvA1').disabled=false;
     var np=0,na=ats().length;ats().forEach(function(a){np+=items(a).length});
-    var h='<div class="hero"><h1>Robotique – Guide de l’animateur</h1><p>Simulateur interactif pour animer les ateliers : on câble, on programme et on observe le circuit, le code qui s’exécute et les mesures en direct.</p><div class="hs"><div><b>'+na+'</b><span>ateliers</span></div><div><b>'+np+'</b><span>projets simulés</span></div><div><b>3</b><span>niveaux : Bases · Arduino · Robots</span></div></div><p style="margin-top:12px;font-size:13px">Parcours conseillé : commencer par l’atelier 1, puis avancer dans l’ordre. Réalisé par Pr Abdeslam RAMI.</p></div>';
+    var h='<div class="hero"><h1>Robotique – Guide de l’animateur : ateliers et simulateur interactif</h1><p>Simulateur interactif pour animer les ateliers : on câble, on programme et on observe le circuit, le code qui s’exécute et les mesures en direct.</p><div class="hs"><div><b>'+na+'</b><span>ateliers</span></div><div><b>'+np+'</b><span>projets simulés</span></div><div><b>3</b><span>niveaux : Bases · Arduino · Robots</span></div></div><p style="margin-top:12px;font-size:13px">Parcours conseillé : commencer par l’atelier 1, puis avancer dans l’ordre. Réalisé par Pr Abdeslam RAMI.</p></div>';
     GR.forEach(function(g){h+='<section class="hsec" data-g="'+gOf(g[3][0])+'"><h2><button type="button" data-hat="'+g[3][0]+'" title="Ouvrir l’atelier '+g[3][0]+'">'+g[0]+'</button> <span style="font-weight:400;font-size:13px;color:var(--ts)">· '+g[1]+'</span></h2><p>'+g[2]+'</p><div class="hgrid">'+g[3].filter(function(a){return ats().indexOf(a)>=0}).map(function(a){var o=X.AT[a],ob=(o&&o.obj?o.obj:(LO[a]||'')).replace(/^Objectif\s*:\s*/i,''),n=items(a).length;ob=ob.charAt(0).toUpperCase()+ob.slice(1);return '<button class="hcard" data-hat="'+a+'"><span class="n">'+a+'</span><span><h3>'+esc(atTitle(a))+'</h3><p>'+esc(ob)+'</p><small>'+n+' projet'+(n>1?'s':'')+' →</small></span></button>'}).join('')+'</div></section>'});
-    h+='<p class="hfoot">Robotique – Guide de l’animateur</p>';
+    h+='<p class="hfoot">Guide animateur robotique · Pr Abdeslam RAMI</p>';
     $('home').innerHTML=h;$('home').style.display='';try{history.replaceState(null,'','#accueil')}catch(e){}window.scrollTo({top:0})}
   function seq(){var r=[];ats().forEach(function(a){items(a).forEach(function(x){r.push({at:a,id:x.id})})});return r}
   var curId=null;
@@ -9318,7 +9317,7 @@ window.QUIZ=QZ})();
     var hasBuz=(p.parts||[]).some(function(q){return q.t==='buzzer'});
     $('psim').innerHTML='<button id="bpause">Pause</button><button id="breset">Redémarrer la carte</button>'+(p.robot?'<button id="brobot">Replacer le robot</button>':'')+(hasBuz?'<button id="bson"'+(X.audio?' class="on"':'')+'>Son : '+(X.audio?'activé':'désactivé')+'</button>':'')+'<select id="bspeed" aria-label="Vitesse de simulation"><option value="0.25">Vitesse × 0,25</option><option value="0.5">Vitesse × 0,5</option><option value="1" selected>Vitesse × 1</option><option value="2">Vitesse × 2</option><option value="4">Vitesse × 4</option></select>';
     X.speed=1;
-    X.L=X.layout(p);$('pw').setAttribute('viewBox','0 0 680 '+X.L.h);X.BB=X.bbLayout(p);$('pbb').setAttribute('viewBox','0 0 680 '+X.BB.h);
+    X.L=X.layout(p);$('pw').setAttribute('viewBox','0 0 680 '+Math.max(X.L.h,176));X.BB=X.bbLayout(p);$('pbb').setAttribute('viewBox','0 0 680 '+(X.BB.h+8));
     $('parbox').style.display=p.robot?'':'none';$('pradbox').style.display=p.radar?'':'none';
     if(p.robot)$('parcap').textContent='Terrain vu de dessus ('+X.ARENAS[p.robot.arena||'free'].name+', 240 × 160 cm, quadrillage de 20 cm). Le trait bleu montre le trajet du robot.';
     CODE=p.code.replace(/^\n+|\s+$/g,'').split('\n').map(function(l){var m=l.match(/\s*@@([\w,]+)\s*$/);return{t:m?l.slice(0,m.index):l,g:m?m[1].split(','):[]}});
@@ -9335,7 +9334,7 @@ window.QUIZ=QZ})();
     hlKey='';X.R=new X.Run(p);lastTs=0;draw();if(!raf)raf=requestAnimationFrame(frame)}
   function frame(ts){if(!X.R){raf=null;return}var dt=lastTs?Math.min(50,ts-lastTs):16;lastTs=ts;if(!X.pause)X.R.step(dt*X.speed);if(ts-lastDraw>45){draw();lastDraw=ts}raf=requestAnimationFrame(frame)}
   function draw(){var R=X.R;if(!R)return;var p=R.p;
-    $('pw').innerHTML=X.wiring(R,X.L);$('pbb').innerHTML=X.bread(R,X.BB);
+    $('pw').innerHTML=X.wiring(R,X.L);$('pbb').innerHTML=X.bread(R,X.BB);try{declutter($('pw'));declutter($('pbb'))}catch(e){}
     if(p.robot)$('par').innerHTML=X.arena(R);
     if(p.radar)$('prad').innerHTML=X.radar(R);
     var set=R.gen?R.curL:R.lastL,key=Object.keys(set).sort().join(',');
@@ -9438,20 +9437,20 @@ window.QUIZ=QZ})();
   $('ab3').addEventListener('click',function(){if(!X.R)return;var p=X.R.p;delete X.boxOv[p.id];delete X.lineOv[p.id];$('abl').value='';var b=X.ARENAS[p.robot.arena||'free'];X.R.rb.ar.boxes=b.boxes.map(function(x){return x.slice()});X.R.rb.ar.line=b.line;draw()});
   $('abl').addEventListener('change',function(){if(!X.R)return;var p=X.R.p,v=this.value;if(v){X.lineOv[p.id]=v;X.R.rb.ar.line=X.ARENAS[v].line}else{delete X.lineOv[p.id];X.R.rb.ar.line=X.ARENAS[p.robot.arena||'free'].line}draw()});
   function exportAt(){var at=cur,its=items(at),keep=curId,box=$('printarea');box.innerHTML='';
-    var cv=document.createElement('div');cv.className='pcover';cv.innerHTML='<h1>Robotique – Guide de l’animateur</h1><p>Réalisé par Pr Abdeslam RAMI</p><p><b>Atelier '+at+' : '+esc(atTitle(at))+'</b></p><p>'+esc((X.AT[at]&&X.AT[at].obj)||LO[at]||'')+'</p>';cv.innerHTML+='<h3 style="font-size:10pt;margin:8px 0 2px">Matériel par groupe</h3><p>'+X.material(at).map(function(m){return m[1]+' × '+esc(m[0])}).join(' · ')+'</p>';box.appendChild(cv);
+    var cv=document.createElement('div');cv.className='pcover';cv.innerHTML='<h1>Robotique – Guide de l’animateur : ateliers et simulateur interactif</h1><p>Réalisé par Pr Abdeslam RAMI</p><p><b>Atelier '+at+' : '+esc(atTitle(at))+'</b></p><p>'+esc((X.AT[at]&&X.AT[at].obj)||LO[at]||'')+'</p>';cv.innerHTML+='<h3 style="font-size:10pt;margin:8px 0 2px">Matériel par groupe</h3><p>'+X.material(at).map(function(m){return m[1]+' × '+esc(m[0])}).join(' · ')+'</p>';box.appendChild(cv);
     var svg=function(id,t){var e=$(id);if(!e||(e.parentNode&&e.parentNode.style&&e.parentNode.style.display==='none'))return '';var c=e.cloneNode(true);c.removeAttribute('id');return '<h3>'+t+'</h3>'+c.outerHTML};
     its.forEach(function(it){openAt(at,it.id);var h='<h2>'+esc(it.title)+'</h2>';
       if(it.leg){h+='<p>'+esc($('desc').textContent)+'</p>'+svg('sch','Schéma électrique')+svg('bb','Montage sur breadboard');if($('codebox').style.display!=='none')h+='<h3>Code</h3><pre>'+esc($('code').textContent)+'</pre>';h+='<p>'+esc($('note').style.display==='none'?'':$('note').textContent)+'</p>'}
       else{for(var k=0;k<150;k++)X.R.step(20);draw();h+='<p>'+esc($('pdesc').textContent)+'</p>'+svg('pw','Schéma de câblage')+svg('pbb','Montage sur breadboard')+(it.p.robot?svg('par','Terrain du robot'):'')+'<h3>Code</h3><pre>'+esc(CODE.map(function(c){return c.t}).join('\n'))+'</pre><p>'+esc($('pnote').textContent)+'</p>'}
       var s=document.createElement('section');s.className='psec';s.innerHTML=h;box.appendChild(s)});
-    var ft=document.createElement('p');ft.className='pfoot';ft.textContent='Robotique – Guide de l’animateur – exporté le '+new Date().toLocaleDateString('fr-FR');box.appendChild(ft);
+    var ft=document.createElement('p');ft.className='pfoot';ft.textContent='Robotique – Guide de l’animateur : ateliers et simulateur interactif – Pr Abdeslam RAMI – exporté le '+new Date().toLocaleDateString('fr-FR');box.appendChild(ft);
     openAt(at,keep);var th=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light');
     var back=function(){window.removeEventListener('afterprint',back);if(th)document.documentElement.setAttribute('data-theme',th);else document.documentElement.removeAttribute('data-theme');box.innerHTML=''};
     window.addEventListener('afterprint',back);
     var fired=false,bp=function(){fired=true;window.removeEventListener('beforeprint',bp)};window.addEventListener('beforeprint',bp);
     var fb=function(){window.removeEventListener('beforeprint',bp);if(fired)return;
       var css=[].map.call(document.querySelectorAll('style'),function(e){return e.textContent}).join('\n');
-      var doc='<!doctype html><html lang="fr" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atelier '+at+' – Robotique – Guide de l’animateur</title><style>'+css+'\n@media screen{#printarea{display:block!important;max-width:820px;margin:0 auto;padding:16px;color:#111}body{background:#fff!important}}</style></head><body><div id="printarea">'+box.innerHTML+'</div><script>onload=function(){setTimeout(function(){try{window.print()}catch(e){}},400)}<\/script></body></html>';
+      var doc='<!doctype html><html lang="fr" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atelier '+at+' – Robotique – Guide de l’animateur : ateliers et simulateur interactif</title><style>'+css+'\n@media screen{#printarea{display:block!important;max-width:820px;margin:0 auto;padding:16px;color:#111}body{background:#fff!important}}</style></head><body><div id="printarea">'+box.innerHTML+'</div><script>onload=function(){setTimeout(function(){try{window.print()}catch(e){}},400)}<\/script></body></html>';
       var url=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'})),w=null;
       try{w=window.open(url,'_blank')}catch(e){}
       if(!w){var a=document.createElement('a');a.href=url;a.download='Atelier_'+at+'.html';document.body.appendChild(a);a.click();document.body.removeChild(a)}
