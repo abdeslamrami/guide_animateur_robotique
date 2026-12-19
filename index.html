@@ -1169,7 +1169,7 @@ var EX=(function(){
         if(b>0)g+='<circle cx="'+((x+xe)/2)+'" cy="'+(y0+176)+'" r="26" fill="'+col+'" opacity="'+(0.15+0.45*b).toFixed(2)+'"/>';
         g+='<line x1="'+x+'" y1="'+(y0+176)+'" x2="'+xe+'" y2="'+(y0+176)+'" stroke="#9a9a9a" stroke-width="2"/><circle cx="'+((x+xe)/2)+'" cy="'+(y0+176)+'" r="11" fill="'+col+'" fill-opacity="'+(b>0?(0.5+0.5*b).toFixed(2):0.25)+'" stroke="'+col+'" stroke-width="1.5"/><text class="ts" x="'+(x-5)+'" y="'+(y0+168)+'" text-anchor="end" style="font-size:10px">+</text><text class="ts" x="'+(xe+5)+'" y="'+(y0+168)+'" style="font-size:10px">−</text>';
         g+='<path d="M'+xe+' '+(y0+190)+' V'+RAIL(y0,0)+'" fill="none" stroke="'+cat+'" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+xe+'" cy="'+(y0+190)+'" r="3" fill="'+cat+'"/><circle cx="'+xe+'" cy="'+RAIL(y0,0)+'" r="3" fill="'+cat+'"/>';
-        g+='<text class="ts" x="'+((x+xe)/2)+'" y="'+(y0+212)+'" text-anchor="middle" style="font-size:10px">'+esc((q.label||'LED').replace(/\s*\(.*\)/,'').slice(0,18))+'</text>'}
+        g+='<text class="ts" x="'+((x+xe)/2)+'" y="'+(y0+212)+'" text-anchor="middle" style="font-size:10px">'+esc((q.label||'LED').replace(/\s*\(.*\)/,'').replace(/\s*:.*$/,'').slice(0,18))+'</text>'}
       else if(q.t==='rgb'){var cols=['#E24B4A','#639922','#378ADD'],rr=[R.led(q.pins[0]),R.led(q.pins[1]),R.led(q.pins[2])],cc='rgb('+Math.round(255*rr[0])+','+Math.round(255*rr[1])+','+Math.round(255*rr[2])+')',on=rr[0]+rr[1]+rr[2]>0,xc=bbX(o.c+6);tint(y0,o.c,o.c+6,true);
         for(var k=0;k<3;k++){var xk=bbX(o.c+2*k);c=wc();g+=bbTag(xk,y0+2,bbPin(q.pins[k]),c)+wire(xk,y0+17,y0+66,c)+res(xk,y0+122,y0+148,B220)+'<line x1="'+xk+'" y1="'+(y0+148)+'" x2="'+xk+'" y2="'+(y0+176)+'" stroke="'+cols[k]+'" stroke-width="2"/>'}
         g+='<rect x="'+(x-6)+'" y="'+(y0+168)+'" width="'+(xc-x+12)+'" height="16" rx="8" fill="'+(on?cc:'var(--s0)')+'" fill-opacity="'+(on?0.85:1)+'" stroke="var(--bst)" stroke-width="1.5"/><line x1="'+xc+'" y1="'+(y0+176)+'" x2="'+xc+'" y2="'+(y0+190)+'" stroke="#9a9a9a" stroke-width="2"/>';
@@ -1195,7 +1195,7 @@ var EX=(function(){
       g+='<rect x="'+cd.x+'" y="'+top+'" width="'+cd.w+'" height="'+cd.h+'" rx="6" fill="var(--bn)" stroke="var(--bs)" stroke-width="0.8"/>';
       all.forEach(function(a,i){var px=cd.x+(cd.w-n*44)/2+22+i*44;g+=bbTag(px,cd.y,a.t,a.c)+'<path d="M'+px+' '+(cd.y+15)+' V'+top+'" stroke="'+a.c+'" stroke-width="2.5"/><circle cx="'+px+'" cy="'+top+'" r="3" fill="'+a.c+'"/><text x="'+px+'" y="'+(top+13)+'" text-anchor="middle" class="ts" style="font-size:9px">'+esc(a.n.replace(/\s*\(.*\)/,'').slice(0,9))+'</text>'});
       g+=icon(R,m,cx,top+20,m.h,cd.x+cd.w-8).replace(/(<text x="[\d.]+" y=")([\d.]+)(" text-anchor="end" style="font-size:11px" fill="var\(--ta\)">)/,function(a,b,c,d){return b+(top+cd.h-7)+d});
-      g+='<text x="'+(cd.x+8)+'" y="'+(top+cd.h-7)+'" style="font-size:'+Math.min(11,Math.max(7,(cd.w-16)/(m.lab.length*.58))).toFixed(1)+'px;font-weight:500" fill="var(--tp)">'+esc(m.lab)+'</text>'});
+      g+='<text x="'+(cd.x+8)+'" y="'+(top+cd.h-7)+'" style="font-size:'+Math.min(11,Math.max(7,(cd.w-16)/(m.lab.length*.58))).toFixed(1)+'px;font-weight:500" fill="var(--tp)">'+esc(m.lab.length*.58*7>cd.w-16?m.lab.slice(0,Math.max(4,Math.floor((cd.w-16)/(7*.58))-1)).replace(/\s+$/,'')+'…':m.lab)+'</text>'});
     return g};
 
   X.checks=function(p){var r=[],has=false,gnd=false;
