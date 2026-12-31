@@ -760,7 +760,7 @@ window.resBuild=function(){var a=$('resis');if(!built){built=true;a.addEventList
 <p class="cap">Montage sur breadboard</p>
 <svg id="bb" viewBox="0 0 680 290" role="img"><title>Vue breadboard</title><desc>Câblage sur plaque d’essai</desc></svg>
 
-<div id="codebox" style="display:none"><p class="cap" id="codecap"></p><pre id="code"></pre><p class="desc" id="codenote" style="margin-top:8px"></p></div>
+<div id="codebox" style="display:none"><p class="cap" id="codecap" style="display:flex;align-items:center;gap:10px"><span id="codecapt" style="flex:1"></span><button id="bcopy2" class="mini" type="button">Copier le code</button></p><pre id="code"></pre><p class="desc" id="codenote" style="margin-top:8px"></p></div>
 <div id="chrbox" style="display:none"><p class="cap">Chronogramme : état des LED à chaque pas de temps (colonne encadrée = maintenant)</p><svg id="chr" viewBox="0 0 680 196" role="img"><title>Chronogramme</title></svg></div>
 <div class="mt">
   <div class="m"><span id="l1">Tension des piles</span><b id="m1"></b></div>
@@ -841,7 +841,7 @@ function codeUp(){if(is5())return code5();var d=+$('d').value,L,H,t,n;
   if(mode==='blink'){L=['void setup() {','  pinMode(13, OUTPUT);','}','','void loop() {','  digitalWrite(13, HIGH);','  delay('+d+');','  digitalWrite(13, LOW);','  delay('+d+');','}'];H=BL?[5,6]:[7,8];t='Programme Blink (broche 13)';n='setup() s’exécute une seule fois : pinMode(13, OUTPUT) fait de la broche 13 une sortie. loop() se répète à l’infini : digitalWrite(13, HIGH) envoie 5 V, delay() attend en millisecondes, puis LOW remet 0 V. Défis : clignotement rapide (delay 200), SOS en morse, battement de cœur (2 flashs rapides, puis pause). Ne branchez jamais un composant pendant que la carte est alimentée.'}
   else if(mode==='feu'){var v=+$('tv').value*1000,j=+$('tj').value*1000;L=['int rouge = 9;','int jaune = 8;','int vert = 7;','','void setup() {','  pinMode(rouge, OUTPUT);','  pinMode(jaune, OUTPUT);','  pinMode(vert, OUTPUT);','}','','void loop() {','  digitalWrite(vert, HIGH);','  delay('+v+');','  digitalWrite(vert, LOW);','','  digitalWrite(jaune, HIGH);','  delay('+j+');','  digitalWrite(jaune, LOW);','','  digitalWrite(rouge, HIGH);','  delay('+v+');','  digitalWrite(rouge, LOW);','}'];H=[[11,12],[15,16],[19,20]][FS];t='Mini-projet : feu tricolore simple';n='Séquence : vert, jaune, rouge, en boucle (par défaut 3 s, 1 s, 3 s). Chaque LED a sa propre résistance de 220 Ω et sa propre broche. Modifiez les durées avec les curseurs. Pour aller plus loin : bouton piéton, LED piéton qui clignote, temps d’attente variable, ou boucles si la classe est à l’aise. Ne branchez jamais un composant pendant que la carte est alimentée.'}
   else{L=['int bouton = 7;','int led = 8;','','void setup() {','  pinMode(bouton, INPUT);','  pinMode(led, OUTPUT);','}','','void loop() {','  if (digitalRead(bouton) == HIGH) {','    digitalWrite(led, HIGH);','  } else {','    digitalWrite(led, LOW);','  }','}'];H=P[0]?[9,10]:[9,11,12];t='Programme : interactivité avec un bouton';n='SI le bouton est appuyé (broche 7 = HIGH), ALORS la LED s’allume, SINON elle s’éteint. La résistance de 10 kΩ relie la broche 7 à GND : bouton relâché, la broche lit LOW au lieu d’une valeur indéterminée. Appui : LED allumée ; relâché : LED éteinte. Ne branchez jamais un composant pendant que la carte est alimentée.'}
-  $('codecap').textContent=t;$('codenote').textContent=n;
+  $('codecapt').textContent=t;$('codenote').textContent=n;
   $('code').innerHTML=L.map(function(x,i){return '<span class="cl'+(H.indexOf(i)>=0?' hl':'')+'">'+x+'</span>'}).join('')}
 function wire(d){return '<path d="'+d+'" fill="none" stroke="'+TP+'" stroke-width="1.5" stroke-linejoin="round"/>'}
 function ray(x,y){return '<path d="M'+x+' '+y+' l12 -12 M'+(x+12)+' '+(y-12)+' l-8 1 M'+(x+12)+' '+(y-12)+' l-1 8" fill="none" stroke="var(--ts)" stroke-width="1"/>'}
@@ -1017,7 +1017,7 @@ function code5(){var A=[],G=[],d=$('d5').value,v=$('v5').value,fi=FI(),t,n,act;
     act=[fi];t='Pattern 2 : alternance (moyen)';n='Les LED impaires (1, 3, 5) puis les paires (2, 4) s’allument à tour de rôle. À chaque étape, chaque LED reçoit HIGH ou LOW : un LOW oublié et le pattern se mélange. Support différencié : fournir le début du code aux groupes en difficulté.'+SAFE}
   else{setupF();a('void loop() {');a('  // Allumer une par une, sans éteindre');a('  for (int p = 3; p <= 7; p++) {');a('    digitalWrite(p, HIGH);','a');a('    delay('+d+');','a');a('  }');a('');a('  // Tout éteindre, puis recommencer','o');a('  for (int p = 3; p <= 7; p++) {','o');a('    digitalWrite(p, LOW);','o');a('  }','o');a('  delay('+d+');','o');a('}');
     act=[fi<5?'a':'o'];t='Pattern 3 : accumulation (défi)'+(fi<5?' – p = '+(fi+3):'');n='Les LED s’allument une par une et restent allumées, puis tout s’éteint d’un coup. La première boucle n’a pas de LOW : c’est ce qui fait « s’accumuler » la lumière.'+SAFE}
-  $('codecap').textContent=t;$('codenote').textContent=n;
+  $('codecapt').textContent=t;$('codenote').textContent=n;
   $('code').innerHTML=A.map(function(x,i){return '<span class="cl'+(G[i]!==null&&act.indexOf(G[i])>=0?' hl':'')+'">'+x.replace(/</g,'&lt;')+'</span>'}).join('')}
 function up(){var s=st(),bm=mode==='bp1'||mode==='bp2'||mode==='ard',ma=function(x){return f(x*1000)};
   $('nl').textContent=s.n;$('vl').textContent=f(s.V);$('rl').textContent=s.R;
@@ -9491,6 +9491,8 @@ window.QUIZ=QZ})();
   var h=(location.hash||'').slice(1);
   document.addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft')mvGo('P0');else if(e.key==='ArrowRight')mvGo('P1')});
   $('bsol').addEventListener('click',function(){$('code').style.display='';$('psolbox').style.display='none'});
+  $('bcopy2').addEventListener('click',function(){var tx=[].map.call($('code').querySelectorAll('.cl'),function(c){return c.textContent}).join('\n'),b=$('bcopy2');var ok=function(){b.textContent='Copié ✓';setTimeout(function(){b.textContent='Copier le code'},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(ok,function(){});else{var ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(ta)}});
   $('bcopy').addEventListener('click',function(){var tx=CODE.map(function(c){return c.t}).join('\n'),b=$('bcopy');var ok=function(){b.textContent='Copié ✓';setTimeout(function(){b.textContent='Copier le code'},1500)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(ok,function(){});else{var ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(ta)}});
   var ex=document.createElement('button');ex.id='bexit';ex.type='button';ex.textContent='Quitter la présentation (Échap)';document.body.appendChild(ex);
