@@ -72,7 +72,7 @@ main{padding-top:16px}
 svg [data-hold]{touch-action:none}
 
 main{max-width:1180px!important}
-#legacy{max-width:720px;margin:0 auto}
+#legacy{max-width:none;margin:0}
 .card{background:var(--bg);border:0.5px solid var(--bs);border-radius:14px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .ch{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--ts);display:flex;align-items:center;gap:8px}
 .ch::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--ta)}
@@ -80,7 +80,7 @@ main{max-width:1180px!important}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ts);margin:0 0 8px}
 .legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
 .pgrid{display:block}
-@media(min-width:1000px){.pgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}.pr{position:sticky;top:118px;max-height:calc(100vh - 134px);overflow:auto;padding-right:2px}#code{max-height:44vh;overflow:auto}}
+@media(min-width:1000px){.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px;align-items:start}.pr{position:sticky;top:118px;max-height:calc(100vh - 134px);overflow:auto;padding-right:2px}#code{max-height:44vh;overflow:auto}}
 #pmt{margin:0 0 10px}#pmt .m{display:flex;flex-direction:column;gap:2px;border:0.5px solid var(--bs);background:var(--bn)}
 #pmt .m span{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--ts)}
 #pmt .m b{font-size:20px;font-weight:600;line-height:1.2;word-break:break-word}
@@ -109,7 +109,7 @@ main{max-width:1180px!important}
 #qres button:hover,#qres button.on{background:var(--bn)}
 #qres small{display:block;color:var(--ts);font-size:11px}
 .mini{margin-left:auto;font-size:11px;padding:3px 10px;border-radius:999px;text-transform:none;letter-spacing:0;font-weight:500}
-#pcode{counter-reset:ln}.cl::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.4em;margin-right:.8em;text-align:right;color:var(--ts);opacity:.5;user-select:none}
+#pcode,#code{counter-reset:ln}.cl::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.4em;margin-right:.8em;text-align:right;color:var(--ts);opacity:.5;user-select:none}
 html.pres{font-size:19px}
 html.pres #prnav,html.pres .athead,html.pres #pdesc,html.pres #pnote,html.pres #pnoteat,html.pres .tb-nav,html.pres .srch{display:none}
 html.pres main{max-width:100%!important}html.pres .pgrid{grid-template-columns:1fr 1fr}
@@ -131,9 +131,11 @@ html.tab #tabsim svg{width:100%;height:auto;max-height:calc(100vh - 40px)}
 html.tab #tabsim.n2 svg{max-height:calc(50vh - 30px)}
 html.tab #tabsim.n3 svg,html.tab #tabsim.n4 svg{max-height:calc(50vh - 30px)}
 html.tab #legacy{max-width:100%;margin:0;min-height:calc(100vh - 20px);display:flex;flex-direction:column;justify-content:center;gap:8px}
-html.tab #legacy>#desc,html.tab #legacy>.cap,html.tab #legacy .cap,html.tab #lchk,html.tab #codebox,html.tab #legacy>.mt,html.tab #st,html.tab #note{display:none!important}
-html.tab #legacy>.tg,html.tab #legacy>.ctl{margin:0}
-html.tab #legacy>.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+html.tab #legacy>#desc,html.tab #legacy .cap,html.tab #lchk,html.tab #codebox,html.tab #lmtcard,html.tab #legacy .ch,html.tab #note{display:none!important}
+html.tab #legacy #codebox,html.tab #legacy #lmtcard{display:none!important}
+html.tab #legacy .pgrid,html.tab #legacy .pl,html.tab #legacy .pr,html.tab #legacy section.card{display:contents!important}
+html.tab #legacy .tg,html.tab #legacy .ctl{order:-1;margin:0}
+html.tab #legacy .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 html.tab #legacy svg{display:block;width:100%;height:auto;max-height:calc((100vh - 150px)/var(--ln,2));margin:0 auto}
 /* --- mode tableau : téléphone --- */
 @media(max-width:900px){
@@ -144,7 +146,7 @@ html.tab #tabsim.n3,html.tab #tabsim.n4{grid-template-columns:1fr}
 html.tab #tabsim svg,html.tab #tabsim.n2 svg,html.tab #tabsim.n3 svg,html.tab #tabsim.n4 svg{max-height:none}
 html.tab #legacy{min-height:0;justify-content:flex-start}
 html.tab #legacy svg{max-height:none}
-html.tab #legacy>.ctl{grid-template-columns:1fr 1fr}
+html.tab #legacy .ctl{grid-template-columns:1fr 1fr}
 #bexit2{right:8px;bottom:8px;padding:6px 10px;font-size:12px}
 }
 @media(max-width:900px) and (orientation:landscape){
@@ -158,8 +160,8 @@ html.tab .pr{max-height:calc(100dvh - 16px);overflow:auto}
 #btab{display:none}
 #bexit2{display:none;position:fixed;right:14px;bottom:14px;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 html.tab #bexit2{display:block}
-#pregcard>h3.ch,#pcodecard>h3.ch,#pserbox>h3.ch,#pmtcard>h3.ch{cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px}
-#pregcard>h3.ch::after,#pcodecard>h3.ch::after,#pserbox>h3.ch::after,#pmtcard>h3.ch::after{content:"▾";margin-left:auto;order:99;font-size:24px;line-height:1;padding:0 4px;color:var(--ta);transition:transform .15s}
+#pregcard>h3.ch,#pcodecard>h3.ch,#pserbox>h3.ch,#pmtcard>h3.ch,#lregcard>h3.ch,#codebox>h3.ch,#lmtcard>h3.ch{cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px}
+#pregcard>h3.ch::after,#pcodecard>h3.ch::after,#pserbox>h3.ch::after,#pmtcard>h3.ch::after,#lregcard>h3.ch::after,#codebox>h3.ch::after,#lmtcard>h3.ch::after{content:"▾";margin-left:auto;order:99;font-size:24px;line-height:1;padding:0 4px;color:var(--ta);transition:transform .15s}
 .card.fold>h3.ch::after{transform:rotate(-90deg)}
 .card.fold>:not(h3.ch){display:none!important}
 .card.fold>h3.ch{margin-bottom:0!important}
@@ -740,6 +742,21 @@ window.resBuild=function(){var a=$('resis');if(!built){built=true;a.addEventList
 </script>
 <div id="legacy">
 <p class="desc" id="desc"></p>
+<div class="pgrid">
+<div class="pl lp">
+<section class="card"><h3 class="ch">Montage</h3>
+<details id="lchk" class="chk"><summary id="lchks">Vérifier mon montage</summary><div id="lchkl"></div><p id="lchkr" class="chkr"></p></details>
+<p class="cap">Schéma électrique</p>
+<svg id="sch" viewBox="0 0 680 264" role="img"><title>Schéma électrique</title><desc>LED, résistances et boutons alimentés par des piles</desc></svg>
+
+<p class="cap">Montage sur breadboard</p>
+<svg id="bb" viewBox="0 0 680 290" role="img"><title>Vue breadboard</title><desc>Câblage sur plaque d’essai</desc></svg>
+
+<div id="chrbox" style="display:none"><p class="cap">Chronogramme : état des LED à chaque pas de temps (colonne encadrée = maintenant)</p><svg id="chr" viewBox="0 0 680 196" role="img"><title>Chronogramme</title></svg></div>
+</section>
+</div>
+<div class="pr lr">
+<section class="card" id="lregcard"><h3 class="ch">Réglages</h3>
 <div class="tg" id="tg">
   <button id="t0" onclick="tog(0)"></button>
   <button id="t1" onclick="tog(1)"></button>
@@ -758,15 +775,9 @@ window.resBuild=function(){var a=$('resis');if(!built){built=true;a.addEventList
     </select></div>
 </div>
 
-<details id="lchk" class="chk"><summary id="lchks">Vérifier mon montage</summary><div id="lchkl"></div><p id="lchkr" class="chkr"></p></details>
-<p class="cap">Schéma électrique</p>
-<svg id="sch" viewBox="0 0 680 264" role="img"><title>Schéma électrique</title><desc>LED, résistances et boutons alimentés par des piles</desc></svg>
-
-<p class="cap">Montage sur breadboard</p>
-<svg id="bb" viewBox="0 0 680 290" role="img"><title>Vue breadboard</title><desc>Câblage sur plaque d’essai</desc></svg>
-
-<div id="codebox" style="display:none"><p class="cap" id="codecap" style="display:flex;align-items:center;gap:10px"><span id="codecapt" style="flex:1"></span><button id="bcopy2" class="mini" type="button">Copier le code</button><button id="bdl2" class="mini" type="button">Télécharger .ino</button></p><pre id="code"></pre><p class="desc" id="codenote" style="margin-top:8px"></p></div>
-<div id="chrbox" style="display:none"><p class="cap">Chronogramme : état des LED à chaque pas de temps (colonne encadrée = maintenant)</p><svg id="chr" viewBox="0 0 680 196" role="img"><title>Chronogramme</title></svg></div>
+</section>
+<section class="card" id="codebox" style="display:none"><h3 class="ch">Code</h3><p class="cap" id="codecap" style="display:flex;align-items:center;gap:10px"><span id="codecapt" style="flex:1"></span><button id="bcopy2" class="mini" type="button">Copier le code</button><button id="bdl2" class="mini" type="button">Télécharger .ino</button></p><pre id="code"></pre><p class="desc" id="codenote" style="margin-top:8px"></p></section>
+<section class="card" id="lmtcard"><h3 class="ch">Mesures</h3>
 <div class="mt">
   <div class="m"><span id="l1">Tension des piles</span><b id="m1"></b></div>
   <div class="m"><span id="l2">Courant par LED</span><b id="m2"></b></div>
@@ -774,6 +785,9 @@ window.resBuild=function(){var a=$('resis');if(!built){built=true;a.addEventList
   <div class="m"><span id="l4">Luminosité</span><b id="m4"></b></div>
 </div>
 <div id="st"></div>
+</section>
+</div>
+</div>
 <p class="note" id="note">Un bouton poussoir est un interrupteur : relâché, le circuit est ouvert et aucun courant ne passe. Sur la breadboard, il enjambe la rainure centrale ; les deux broches d’un même côté sont reliées en permanence, et l’appui relie les deux côtés. En parallèle, prévoyez une résistance par LED. Les trous d’une même colonne (zone teintée) sont reliés entre eux.</p>
 </div>
 <div id="proj" style="display:none">
@@ -9566,7 +9580,7 @@ window.QUIZ=QZ})();
     document.addEventListener('keydown',function(e){if(!bar.classList.contains('on')||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target&&e.target.tagName))return;if(e.key===' '){e.preventDefault();go(e.shiftKey?-1:1)}},true);
     var mo=new MutationObserver(function(){cur=0;show()});['proj','legacy'].forEach(function(i){mo.observe($(i),{attributes:true,attributeFilter:['style']})});mo.observe(HT,{attributes:true,attributeFilter:['class']});
     ['pchkl','lchkl'].forEach(function(i){var e=$(i);new MutationObserver(function(){cur=0;show()}).observe(e,{childList:true})});show()})();
-  (function(){['pregcard','pcodecard','pserbox','pmtcard'].forEach(function(id){var c=$(id),h=c&&c.querySelector('h3.ch');if(!h)return;h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','true');h.title='Cliquer pour replier ou déplier';
+  (function(){['pregcard','pcodecard','pserbox','pmtcard','lregcard','codebox','lmtcard'].forEach(function(id){var c=$(id),h=c&&c.querySelector('h3.ch');if(!h)return;h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','true');h.title='Cliquer pour replier ou déplier';
     function tg(){c.classList.toggle('fold');h.setAttribute('aria-expanded',c.classList.contains('fold')?'false':'true')}
     h.addEventListener('click',function(e){if(e.target.closest('button'))return;tg()});
     h.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===h){e.preventDefault();e.stopPropagation();tg()}},true)})})();
