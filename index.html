@@ -1308,7 +1308,7 @@ var EX=(function(){
     B.cards.forEach(function(cd){var m=cd.m,n=m.sig.length+m.pow.length,cx=cd.x+cd.w/2,top=cd.y+30,all=m.sig.map(function(s){return{n:s[0],t:bbPin(s[1]),c:wc()}}).concat(m.pow.map(function(s){return{n:s[0],t:String(s[1]),c:s[1]==='5V'?red:cat}}));
       g+='<rect x="'+cd.x+'" y="'+top+'" width="'+cd.w+'" height="'+cd.h+'" rx="6" fill="var(--bn)" stroke="var(--bs)" stroke-width="0.8"/>';
       all.forEach(function(a,i){var px=cd.x+(cd.w-n*44)/2+22+i*44;g+=bbTag(px,cd.y,a.t,a.c)+'<path d="M'+px+' '+(cd.y+15)+' V'+top+'" stroke="'+a.c+'" stroke-width="2.5"/><circle cx="'+px+'" cy="'+top+'" r="3" fill="'+a.c+'"/><text x="'+px+'" y="'+(top+13)+'" text-anchor="middle" class="ts" style="font-size:9px">'+esc(a.n.replace(/\s*\(.*\)/,'').slice(0,9))+'</text>'});
-      g+=icon(R,m,cx,top+20,m.h,cd.x+cd.w-8).replace(/(<text x="[\d.]+" y=")([\d.]+)(" text-anchor="end" style="font-size:11px" fill="var\(--ta\)">)/,function(a,b,c,d){return b+(top+cd.h-7)+d});
+      g+=icon(R,m,cx,top+20,m.h,cd.x+cd.w-8).replace(/(<text x="[\d.]+" y=")([\d.]+)(" text-anchor="end" style="font-size:11px" fill="var\(--ta\)">)/,function(a,b,c,d){return b+(top+cd.h-21)+d});
       g+='<text x="'+(cd.x+8)+'" y="'+(top+cd.h-7)+'" style="font-size:'+Math.min(11,Math.max(7,(cd.w-16)/(m.lab.length*.58))).toFixed(1)+'px;font-weight:500" fill="var(--tp)">'+esc(m.lab.length*.58*7>cd.w-16?m.lab.slice(0,Math.max(4,Math.floor((cd.w-16)/(7*.58))-1)).replace(/\s+$/,'')+'…':m.lab)+'</text>'});
     return g};
 
